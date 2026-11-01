@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Do not commit real prose, embeddings, credentials, or model caches.
+private-data/
+model-cache/
