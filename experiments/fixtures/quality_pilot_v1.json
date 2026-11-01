@@ -1,0 +1,256 @@
+{
+  "schema_version": "quality-pilot-v1",
+  "rights_status": "invented-for-this-pilot",
+  "warning": "These are invented editing fixtures, not real research results. Manually supplied claims and plans are oracle-assisted supervision, not a tested extractor.",
+  "sources": [
+    {
+      "id": "reservoir",
+      "source": "In an invented reservoir exercise, the North gauge reported 18 millimeters of rain over two hours, while the South gauge reported 11 millimeters. The maintenance team said the difference might reflect shelter near the South gauge rather than a fault in either sensor. Neither gauge was recalibrated during the exercise, and no conclusion about long-term accuracy was established. A repeat comparison is planned for Friday, provided the temporary access path remains open.",
+      "source_sha256": "6074fec01ad23f30aec651db6c93cbf0708da5f27ed519e37e108cc6fc1b02de",
+      "claims": [
+        {
+          "id": "c1",
+          "proposition": "In an invented reservoir exercise, the North gauge reported 18 millimeters of rain over two hours, while the South gauge reported 11 millimeters.",
+          "source_span": [
+            0,
+            145
+          ],
+          "source_quote": "In an invented reservoir exercise, the North gauge reported 18 millimeters of rain over two hours, while the South gauge reported 11 millimeters.",
+          "qualifiers": []
+        },
+        {
+          "id": "c2",
+          "proposition": "The maintenance team said the difference might reflect shelter near the South gauge rather than a fault in either sensor.",
+          "source_span": [
+            146,
+            267
+          ],
+          "source_quote": "The maintenance team said the difference might reflect shelter near the South gauge rather than a fault in either sensor.",
+          "qualifiers": [
+            "might",
+            "rather than"
+          ]
+        },
+        {
+          "id": "c3",
+          "proposition": "Neither gauge was recalibrated during the exercise, and no conclusion about long-term accuracy was established.",
+          "source_span": [
+            268,
+            379
+          ],
+          "source_quote": "Neither gauge was recalibrated during the exercise, and no conclusion about long-term accuracy was established.",
+          "qualifiers": [
+            "Neither",
+            "no conclusion"
+          ]
+        },
+        {
+          "id": "c4",
+          "proposition": "A repeat comparison is planned for Friday, provided the temporary access path remains open.",
+          "source_span": [
+            380,
+            471
+          ],
+          "source_quote": "A repeat comparison is planned for Friday, provided the temporary access path remains open.",
+          "qualifiers": [
+            "provided"
+          ]
+        }
+      ],
+      "structural_plan": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "id": "library",
+      "source": "For this fictional library notice, the evening workshop moves from Room A to Room C on November 12, but its 6:30 PM start time stays unchanged. Only registered participants may borrow the demonstration tablets; visitors may watch without registering. The coordinator has requested six tablets, although their delivery has not been confirmed. If fewer tablets arrive, participants will share devices, and the session will not be canceled solely for that reason.",
+      "source_sha256": "0061d4d3e8aa053174de779ae339adaed1f0418babbd3a8acc84b4b5c366a480",
+      "claims": [
+        {
+          "id": "c1",
+          "proposition": "For this fictional library notice, the evening workshop moves from Room A to Room C on November 12, but its 6:30 PM start time stays unchanged.",
+          "source_span": [
+            0,
+            143
+          ],
+          "source_quote": "For this fictional library notice, the evening workshop moves from Room A to Room C on November 12, but its 6:30 PM start time stays unchanged.",
+          "qualifiers": [
+            "but"
+          ]
+        },
+        {
+          "id": "c2",
+          "proposition": "Only registered participants may borrow the demonstration tablets; visitors may watch without registering.",
+          "source_span": [
+            144,
+            250
+          ],
+          "source_quote": "Only registered participants may borrow the demonstration tablets; visitors may watch without registering.",
+          "qualifiers": [
+            "Only",
+            "may"
+          ]
+        },
+        {
+          "id": "c3",
+          "proposition": "The coordinator has requested six tablets, although their delivery has not been confirmed.",
+          "source_span": [
+            251,
+            341
+          ],
+          "source_quote": "The coordinator has requested six tablets, although their delivery has not been confirmed.",
+          "qualifiers": [
+            "although",
+            "not been confirmed"
+          ]
+        },
+        {
+          "id": "c4",
+          "proposition": "If fewer tablets arrive, participants will share devices, and the session will not be canceled solely for that reason.",
+          "source_span": [
+            342,
+            460
+          ],
+          "source_quote": "If fewer tablets arrive, participants will share devices, and the session will not be canceled solely for that reason.",
+          "qualifiers": [
+            "If",
+            "not",
+            "solely"
+          ]
+        }
+      ],
+      "structural_plan": [
+        "c1",
+        "c3",
+        "c2",
+        "c4"
+      ]
+    },
+    {
+      "id": "garden",
+      "source": "In a made-up garden trial, ten shaded pots used an average of 240 milliliters of water per day, compared with 310 milliliters for ten unshaded pots. The pots were observed for five days, and the same volunteer recorded both groups. The organizer described the result as preliminary because soil type was not controlled and the pots were not randomly assigned. The observation does not establish that shade caused the difference, nor does it predict results for outdoor crops.",
+      "source_sha256": "22596de84132f9fd5ac044a355c540735d9c8374dcee34bc84018b378347976b",
+      "claims": [
+        {
+          "id": "c1",
+          "proposition": "In a made-up garden trial, ten shaded pots used an average of 240 milliliters of water per day, compared with 310 milliliters for ten unshaded pots.",
+          "source_span": [
+            0,
+            148
+          ],
+          "source_quote": "In a made-up garden trial, ten shaded pots used an average of 240 milliliters of water per day, compared with 310 milliliters for ten unshaded pots.",
+          "qualifiers": []
+        },
+        {
+          "id": "c2",
+          "proposition": "The pots were observed for five days, and the same volunteer recorded both groups.",
+          "source_span": [
+            149,
+            231
+          ],
+          "source_quote": "The pots were observed for five days, and the same volunteer recorded both groups.",
+          "qualifiers": [
+            "five days"
+          ]
+        },
+        {
+          "id": "c3",
+          "proposition": "The organizer described the result as preliminary because soil type was not controlled and the pots were not randomly assigned.",
+          "source_span": [
+            232,
+            359
+          ],
+          "source_quote": "The organizer described the result as preliminary because soil type was not controlled and the pots were not randomly assigned.",
+          "qualifiers": [
+            "preliminary",
+            "not controlled",
+            "not randomly assigned"
+          ]
+        },
+        {
+          "id": "c4",
+          "proposition": "The observation does not establish that shade caused the difference, nor does it predict results for outdoor crops.",
+          "source_span": [
+            360,
+            475
+          ],
+          "source_quote": "The observation does not establish that shade caused the difference, nor does it predict results for outdoor crops.",
+          "qualifiers": [
+            "does not",
+            "nor"
+          ]
+        }
+      ],
+      "structural_plan": [
+        "c2",
+        "c1",
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "id": "archive",
+      "source": "This invented archive example concerns 42 scanned letters, of which seven contain handwritten annotations. The index lists Mara as the sender and Ivo as the recipient of the letter dated March 3; it does not identify who added its annotation. A curator suggested that the annotation could be later than the letter, but this suggestion has not been verified. The team will publish transcriptions only after review, while the original scans will remain unchanged.",
+      "source_sha256": "f0672b51c0965888525594c0d2ecb29569239165f2e525962d60e9769cb97945",
+      "claims": [
+        {
+          "id": "c1",
+          "proposition": "This invented archive example concerns 42 scanned letters, of which seven contain handwritten annotations.",
+          "source_span": [
+            0,
+            106
+          ],
+          "source_quote": "This invented archive example concerns 42 scanned letters, of which seven contain handwritten annotations.",
+          "qualifiers": []
+        },
+        {
+          "id": "c2",
+          "proposition": "The index lists Mara as the sender and Ivo as the recipient of the letter dated March 3; it does not identify who added its annotation.",
+          "source_span": [
+            107,
+            242
+          ],
+          "source_quote": "The index lists Mara as the sender and Ivo as the recipient of the letter dated March 3; it does not identify who added its annotation.",
+          "qualifiers": [
+            "does not"
+          ]
+        },
+        {
+          "id": "c3",
+          "proposition": "A curator suggested that the annotation could be later than the letter, but this suggestion has not been verified.",
+          "source_span": [
+            243,
+            357
+          ],
+          "source_quote": "A curator suggested that the annotation could be later than the letter, but this suggestion has not been verified.",
+          "qualifiers": [
+            "could",
+            "not been verified"
+          ]
+        },
+        {
+          "id": "c4",
+          "proposition": "The team will publish transcriptions only after review, while the original scans will remain unchanged.",
+          "source_span": [
+            358,
+            461
+          ],
+          "source_quote": "The team will publish transcriptions only after review, while the original scans will remain unchanged.",
+          "qualifiers": [
+            "only after",
+            "unchanged"
+          ]
+        }
+      ],
+      "structural_plan": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    }
+  ]
+}
