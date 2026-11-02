@@ -1,0 +1,252 @@
+{
+  "schema_version": "source-obscured-v1",
+  "rights_status": "invented-for-this-pilot",
+  "sources": [
+    {
+      "family_id": "invented-notice-obscured-v1",
+      "genre": "community notice",
+      "source": "This is a fictional notice about a workshop on November 12. The workshop will move from Room A to Room C, but its 6:30 PM start time will stay the same. Only registered participants may borrow tablets; visitors may watch without registering. The coordinator requested six tablets, but delivery has not been confirmed. If fewer tablets arrive, participants will share them; the workshop will not be canceled solely for that reason.",
+      "source_sha256": "d3a03d7802b6c4143789ab9641e2027f6f9c2237fb8a2371860f5002e2e27be0",
+      "claims": [
+        {
+          "id": "c1",
+          "source_span": [
+            0,
+            59
+          ],
+          "source_quote": "This is a fictional notice about a workshop on November 12.",
+          "slots": {
+            "subject": "notice",
+            "relation": "describes",
+            "object": "workshop; date=November 12; fictional scenario",
+            "polarity": "affirmed",
+            "modality": "stated",
+            "attribution": "notice",
+            "conditions": "none stated"
+          }
+        },
+        {
+          "id": "c2",
+          "source_span": [
+            60,
+            152
+          ],
+          "source_quote": "The workshop will move from Room A to Room C, but its 6:30 PM start time will stay the same.",
+          "slots": {
+            "subject": "workshop",
+            "relation": "location change; start-time preservation",
+            "object": "old room=A; new room=C; start=6:30 PM",
+            "polarity": "affirmed",
+            "modality": "scheduled",
+            "attribution": "notice",
+            "conditions": "none stated"
+          }
+        },
+        {
+          "id": "c3",
+          "source_span": [
+            153,
+            241
+          ],
+          "source_quote": "Only registered participants may borrow tablets; visitors may watch without registering.",
+          "slots": {
+            "subject": "tablet borrowing; observation",
+            "relation": "permission",
+            "object": "borrowers=registered participants only; visitors=observers; visitor registration=not required",
+            "polarity": "affirmed",
+            "modality": "permission, not prediction",
+            "attribution": "notice",
+            "conditions": "borrowing requires registration; observing does not"
+          }
+        },
+        {
+          "id": "c4",
+          "source_span": [
+            242,
+            317
+          ],
+          "source_quote": "The coordinator requested six tablets, but delivery has not been confirmed.",
+          "slots": {
+            "subject": "coordinator",
+            "relation": "tablet request; delivery status",
+            "object": "requested count=6; delivery confirmation=absent",
+            "polarity": "affirmed",
+            "modality": "request, not guaranteed supply",
+            "attribution": "notice",
+            "conditions": "none stated"
+          }
+        },
+        {
+          "id": "c5",
+          "source_span": [
+            318,
+            430
+          ],
+          "source_quote": "If fewer tablets arrive, participants will share them; the workshop will not be canceled solely for that reason.",
+          "slots": {
+            "subject": "participants; workshop",
+            "relation": "sharing; cancellation exclusion",
+            "object": "devices=shared; shortage alone=not grounds for cancellation",
+            "polarity": "affirmed",
+            "modality": "conditional future",
+            "attribution": "notice",
+            "conditions": "device arrival count below requested 6; no promise against other cancellation grounds"
+          }
+        }
+      ],
+      "original_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "alternative_order": [
+        "c1",
+        "c2",
+        "c4",
+        "c5",
+        "c3"
+      ],
+      "precedence": [
+        [
+          "c1",
+          "c2"
+        ],
+        [
+          "c4",
+          "c5"
+        ]
+      ],
+      "ledger_review": {
+        "status": "pending",
+        "note": "Author-created structured fixture; no independent semantic review yet."
+      }
+    },
+    {
+      "family_id": "invented-archive-obscured-v1",
+      "genre": "archive report",
+      "source": "This invented archive contains 42 scanned letters, seven of which have handwritten annotations. For the letter dated March 3, the index names Mara as sender and Ivo as recipient. The index does not identify who wrote that letter’s annotation. A curator suggested that this annotation could postdate the letter, but the suggestion remains unverified. The team plans to publish transcriptions only after review, leaving the original scans unchanged.",
+      "source_sha256": "21cc63c4735b1c2d0f87409d281a4fa18a8fe93b74a843722a232109c1b03dba",
+      "claims": [
+        {
+          "id": "c1",
+          "source_span": [
+            0,
+            95
+          ],
+          "source_quote": "This invented archive contains 42 scanned letters, seven of which have handwritten annotations.",
+          "slots": {
+            "subject": "archive",
+            "relation": "inventory",
+            "object": "letters=42; annotated letters=7; annotations=handwritten; format=scans; fictional scenario",
+            "polarity": "affirmed",
+            "modality": "stated",
+            "attribution": "report",
+            "conditions": "none stated"
+          }
+        },
+        {
+          "id": "c2",
+          "source_span": [
+            96,
+            178
+          ],
+          "source_quote": "For the letter dated March 3, the index names Mara as sender and Ivo as recipient.",
+          "slots": {
+            "subject": "March 3 letter",
+            "relation": "indexed correspondence roles",
+            "object": "sender=Mara; recipient=Ivo",
+            "polarity": "affirmed",
+            "modality": "indexed information",
+            "attribution": "index",
+            "conditions": "date=March 3"
+          }
+        },
+        {
+          "id": "c3",
+          "source_span": [
+            179,
+            242
+          ],
+          "source_quote": "The index does not identify who wrote that letter’s annotation.",
+          "slots": {
+            "subject": "index",
+            "relation": "identify annotation author",
+            "object": "author identity for March 3 letter",
+            "polarity": "negated",
+            "modality": "not identified; not proof author unknowable",
+            "attribution": "index",
+            "conditions": "annotation attached to March 3 letter"
+          }
+        },
+        {
+          "id": "c4",
+          "source_span": [
+            243,
+            349
+          ],
+          "source_quote": "A curator suggested that this annotation could postdate the letter, but the suggestion remains unverified.",
+          "slots": {
+            "subject": "annotation on March 3 letter",
+            "relation": "postdate letter",
+            "object": "possible later annotation date; verification=absent",
+            "polarity": "affirmed",
+            "modality": "could; unverified suggestion, not established fact",
+            "attribution": "curator",
+            "conditions": "none stated"
+          }
+        },
+        {
+          "id": "c5",
+          "source_span": [
+            350,
+            447
+          ],
+          "source_quote": "The team plans to publish transcriptions only after review, leaving the original scans unchanged.",
+          "slots": {
+            "subject": "team",
+            "relation": "publication plan; scan preservation",
+            "object": "transcriptions=publish after review; original scans=unchanged",
+            "polarity": "affirmed",
+            "modality": "planned action",
+            "attribution": "report",
+            "conditions": "publication requires prior review"
+          }
+        }
+      ],
+      "original_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "alternative_order": [
+        "c1",
+        "c5",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "precedence": [
+        [
+          "c1",
+          "c5"
+        ],
+        [
+          "c2",
+          "c3"
+        ],
+        [
+          "c3",
+          "c4"
+        ]
+      ],
+      "ledger_review": {
+        "status": "pending",
+        "note": "Author-created structured fixture; no independent semantic review yet."
+      }
+    }
+  ]
+}
