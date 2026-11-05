@@ -2,6 +2,7 @@ import os
 os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',CUDA_VISIBLE_DEVICES='',HF_HUB_DISABLE_TELEMETRY='1')
 import json,hashlib,pathlib,platform,importlib.metadata,time
 import argparse
+from _artifact_hashes import sha256_file
 parser=argparse.ArgumentParser(description='Offline CPU extraction using previously downloaded pinned model artifacts; no downloads.')
 parser.add_argument('--model-dir',required=True,type=pathlib.Path)
 parser.add_argument('--output-dir',type=pathlib.Path)
@@ -20,7 +21,7 @@ if any(p.is_dir() and True for p in paths):
     parser.error('unexpected model directory')
 for name, expected in EXPECTED_FILES.items():
     path=model_dir/name
-    if path.stat().st_size != expected['bytes'] or hashlib.sha256(path.read_bytes()).hexdigest() != expected['sha256']:
+    if path.stat().st_size != expected['bytes'] or sha256_file(path) != expected['sha256']:
         parser.error('pinned artifact mismatch: '+name)
 if args.validate_artifacts_only:
     print('All pinned artifact sizes and SHA-256 hashes verified; no model loaded.')
