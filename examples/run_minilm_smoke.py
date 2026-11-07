@@ -2,6 +2,7 @@ import os
 os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',CUDA_VISIBLE_DEVICES='',HF_HUB_DISABLE_TELEMETRY='1')
 import json,hashlib,pathlib,platform,importlib.metadata,time
 import argparse
+from _artifact_hashes import sha256_file
 parser=argparse.ArgumentParser(description='Offline CPU extraction using previously downloaded pinned model artifacts; no downloads.')
 parser.add_argument('--model-dir',required=True,type=pathlib.Path)
 parser.add_argument('--output-dir',type=pathlib.Path)
@@ -20,7 +21,7 @@ if any(p.is_dir() and p.relative_to(model_dir).as_posix() != '1_Pooling' for p i
     parser.error('unexpected model directory')
 for name, expected in EXPECTED_FILES.items():
     path=model_dir/name
-    if path.stat().st_size != expected['bytes'] or hashlib.sha256(path.read_bytes()).hexdigest() != expected['sha256']:
+    if path.stat().st_size != expected['bytes'] or sha256_file(path) != expected['sha256']:
         parser.error('pinned artifact mismatch: '+name)
 if args.validate_artifacts_only:
     print('All pinned artifact sizes and SHA-256 hashes verified; no model loaded.')
@@ -59,7 +60,7 @@ if not np.array_equal(v, vectors['original'][order]): raise ValueError('shuffle 
 paragraphs={name:''.join(ss) for name,ss in variants.items()};pv,pc=encode(list(paragraphs.values()));names=list(paragraphs)
 pv64=pv.astype(np.float64); pv64/=np.linalg.norm(pv64,axis=1,keepdims=True)
 fidelity={name:float(np.clip(pv64[0]@pv64[i],-1,1)) for i,name in enumerate(names)}
-manifest={str(p.relative_to(model_dir)):dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted((model_dir).rglob('*')) if p.is_file()}
+manifest={str(p.relative_to(model_dir)):dict(bytes=p.stat().st_size,sha256=sha256_file(p)) for p in sorted((model_dir).rglob('*')) if p.is_file()}
 receipt=dict(model='sentence-transformers/all-MiniLM-L6-v2',revision=rev,license='Apache-2.0 (model-card declaration; no separate LICENSE file in model inventory)',device='cpu',dtype='float32',python=platform.python_version(),versions={n:importlib.metadata.version(n) for n in ['torch','transformers','tokenizers','safetensors','numpy','huggingface-hub']},elapsed_inference_analysis_seconds=time.time()-start,model_files=manifest,sentences=variants,per_sentence_token_counts_including_special_tokens=counts_all,paragraph_token_counts_including_special_tokens=dict(zip(names,pc)),paragraph_cosine_to_original=fidelity,shuffle_order_zero_based=order,shuffle_reuses_exact_original_vectors=True,diagnostics=results,limitations=['Invented synthetic smoke only, not a human/AI benchmark.','Semantic similarity is not factual preservation: changed quantities and removed causal uncertainty are deliberate corruptions.','No generation, detector, Colab, GPU, provider calls, training or private corpus.','Mean pooled sentence embeddings ignore document context; geometry is descriptive, not a quality objective.'])
 for name,r in records.items():(out/f'minilm-smoke-{name}.json').write_text(json.dumps(r,indent=2)+'\n')
 (out/'minilm-smoke-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
