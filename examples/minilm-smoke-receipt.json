@@ -1,0 +1,407 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "license": "Apache-2.0 (model-card declaration; no separate LICENSE file in model inventory)",
+  "device": "cpu",
+  "dtype": "float32",
+  "python": "3.12.14",
+  "versions": {
+    "torch": "2.9.0+cpu",
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.4",
+    "huggingface-hub": "0.36.2"
+  },
+  "elapsed_inference_analysis_seconds": 0.620225191116333,
+  "model_files": {
+    "1_Pooling/config.json": {
+      "bytes": 190,
+      "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    },
+    "README.md": {
+      "bytes": 10502,
+      "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    },
+    "config.json": {
+      "bytes": 612,
+      "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+    },
+    "model.safetensors": {
+      "bytes": 90868376,
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    },
+    "sentence_bert_config.json": {
+      "bytes": 53,
+      "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+    },
+    "special_tokens_map.json": {
+      "bytes": 112,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    "tokenizer.json": {
+      "bytes": 466247,
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    },
+    "tokenizer_config.json": {
+      "bytes": 350,
+      "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+    },
+    "vocab.txt": {
+      "bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  },
+  "sentences": {
+    "original": [
+      "A fictional town tested a new bus timetable for two weeks. ",
+      "The trial involved twelve buses on three routes. ",
+      "Average waiting time fell from ten minutes to eight minutes. ",
+      "The observers did not establish that the timetable caused the change. ",
+      "Rain and school holidays may also have affected passenger demand."
+    ],
+    "number_changed": [
+      "A fictional town tested a new bus timetable for two weeks. ",
+      "The trial involved twenty buses on three routes. ",
+      "Average waiting time fell from ten minutes to eight minutes. ",
+      "The observers did not establish that the timetable caused the change. ",
+      "Rain and school holidays may also have affected passenger demand."
+    ],
+    "negation_removed": [
+      "A fictional town tested a new bus timetable for two weeks. ",
+      "The trial involved twelve buses on three routes. ",
+      "Average waiting time fell from ten minutes to eight minutes. ",
+      "The observers established that the timetable caused the change. ",
+      "Rain and school holidays may also have affected passenger demand."
+    ]
+  },
+  "per_sentence_token_counts_including_special_tokens": {
+    "original": [
+      14,
+      11,
+      13,
+      14,
+      13
+    ],
+    "number_changed": [
+      14,
+      11,
+      13,
+      14,
+      13
+    ],
+    "negation_removed": [
+      14,
+      11,
+      13,
+      12,
+      13
+    ]
+  },
+  "paragraph_token_counts_including_special_tokens": {
+    "original": 57,
+    "number_changed": 57,
+    "negation_removed": 55
+  },
+  "paragraph_cosine_to_original": {
+    "original": 0.9999999999999998,
+    "number_changed": 0.998896679888762,
+    "negation_removed": 0.9986145790847565
+  },
+  "shuffle_order_zero_based": [
+    0,
+    3,
+    1,
+    4,
+    2
+  ],
+  "shuffle_reuses_exact_original_vectors": true,
+  "diagnostics": {
+    "original": {
+      "schema_version": "1.0",
+      "document_id": "invented-bus-original",
+      "text_sha256": "548917aed537b388b5228d5c184bb2ae9fcc9e41a7364a3f3a5b41eb84b98cdf",
+      "source_family": "invented-bus-smoke-v1",
+      "units": 5,
+      "dimension": 384,
+      "provenance": {
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "layer": "last_hidden_state",
+        "pooling": "attention-mask-mean-then-L2",
+        "precision": "float32 CPU; downstream geometry float64",
+        "segmentation_revision": "explicit-sentence-list-v1"
+      },
+      "cloud": {
+        "pairwise_cosine_distance": {
+          "n": 10,
+          "mean": 0.7630810964572177,
+          "std": 0.10053792528746557,
+          "min": 0.5668961944684792,
+          "max": 0.9262314238432112
+        },
+        "centered_effective_rank": 3.911918304030324,
+        "centered_stable_rank": 3.1418428763205153
+      },
+      "trajectory": {
+        "lag_cosine_distance": {
+          "1": {
+            "n": 4,
+            "mean": 0.7890609321839659,
+            "std": 0.13407376920237796,
+            "min": 0.5668961944684792,
+            "max": 0.9262314238432112
+          },
+          "2": {
+            "n": 3,
+            "mean": 0.798428738826871,
+            "std": 0.05035509045132533,
+            "min": 0.7395008977048766,
+            "max": 0.8625204640694745
+          },
+          "3": {
+            "n": 2,
+            "mean": 0.6973871658680454,
+            "std": 0.012554656067431114,
+            "min": 0.6848325098006143,
+            "max": 0.7099418219354765
+          }
+        },
+        "chord_step": {
+          "n": 4,
+          "mean": 1.2512646547449302,
+          "std": 0.11161822500820281,
+          "min": 1.0647968768441036,
+          "max": 1.3610521105697688
+        },
+        "turn_radians": {
+          "n": 3,
+          "mean": 2.1151638657255254,
+          "std": 0.03341095308463037,
+          "min": 2.0730515504620373,
+          "max": 2.154776756808944
+        },
+        "degenerate_steps": 0,
+        "endpoint_cosine_distance": 0.6845066876196095
+      },
+      "interpretation": "Measurements only; no authorship, fidelity, readability or humanization verdict."
+    },
+    "number_changed": {
+      "schema_version": "1.0",
+      "document_id": "invented-bus-number_changed",
+      "text_sha256": "d903f23d1d8e7849a8aa80771f1fbcbbff5845f0c9f63dd2038a5c4cc10627d8",
+      "source_family": "invented-bus-smoke-v1",
+      "units": 5,
+      "dimension": 384,
+      "provenance": {
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "layer": "last_hidden_state",
+        "pooling": "attention-mask-mean-then-L2",
+        "precision": "float32 CPU; downstream geometry float64",
+        "segmentation_revision": "explicit-sentence-list-v1"
+      },
+      "cloud": {
+        "pairwise_cosine_distance": {
+          "n": 10,
+          "mean": 0.7663245600227906,
+          "std": 0.11044879997894919,
+          "min": 0.5472056427983412,
+          "max": 0.9533084533767936
+        },
+        "centered_effective_rank": 3.8885323115515322,
+        "centered_stable_rank": 3.0535884260044663
+      },
+      "trajectory": {
+        "lag_cosine_distance": {
+          "1": {
+            "n": 4,
+            "mean": 0.790907551649827,
+            "std": 0.1493216135513257,
+            "min": 0.5472056427983412,
+            "max": 0.9533084533767936
+          },
+          "2": {
+            "n": 3,
+            "mean": 0.8085297917704545,
+            "std": 0.05133591668321221,
+            "min": 0.7395008977048766,
+            "max": 0.8625204640694745
+          },
+          "3": {
+            "n": 2,
+            "mean": 0.6947596653488128,
+            "std": 0.009927155548198618,
+            "min": 0.6848325098006143,
+            "max": 0.7046868208970115
+          }
+        },
+        "chord_step": {
+          "n": 4,
+          "mean": 1.2515384413520925,
+          "std": 0.12436491915982122,
+          "min": 1.0461411403805332,
+          "max": 1.380802993461988
+        },
+        "turn_radians": {
+          "n": 3,
+          "mean": 2.1139733923308213,
+          "std": 0.029809295671445954,
+          "min": 2.0730515504620373,
+          "max": 2.143206046628192
+        },
+        "degenerate_steps": 0,
+        "endpoint_cosine_distance": 0.6845066876196095
+      },
+      "interpretation": "Measurements only; no authorship, fidelity, readability or humanization verdict."
+    },
+    "negation_removed": {
+      "schema_version": "1.0",
+      "document_id": "invented-bus-negation_removed",
+      "text_sha256": "ce60f0d6233a181a4f7ad8ebc193864cdc388266831c044ba419ecef89699f9a",
+      "source_family": "invented-bus-smoke-v1",
+      "units": 5,
+      "dimension": 384,
+      "provenance": {
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "layer": "last_hidden_state",
+        "pooling": "attention-mask-mean-then-L2",
+        "precision": "float32 CPU; downstream geometry float64",
+        "segmentation_revision": "explicit-sentence-list-v1"
+      },
+      "cloud": {
+        "pairwise_cosine_distance": {
+          "n": 10,
+          "mean": 0.7323661210296661,
+          "std": 0.10931658013424339,
+          "min": 0.5668961944684792,
+          "max": 0.9262314238432112
+        },
+        "centered_effective_rank": 3.899645632348544,
+        "centered_stable_rank": 3.0147193230094467
+      },
+      "trajectory": {
+        "lag_cosine_distance": {
+          "1": {
+            "n": 4,
+            "mean": 0.7628259260870879,
+            "std": 0.1318031345325082,
+            "min": 0.5668961944684792,
+            "max": 0.9262314238432112
+          },
+          "2": {
+            "n": 3,
+            "mean": 0.7686223427528992,
+            "std": 0.06797287090417793,
+            "min": 0.7038456664843469,
+            "max": 0.8625204640694745
+          },
+          "3": {
+            "n": 2,
+            "mean": 0.6409918950350016,
+            "std": 0.06894992690047486,
+            "min": 0.5720419681345268,
+            "max": 0.7099418219354765
+          }
+        },
+        "chord_step": {
+          "n": 4,
+          "mean": 1.230347934980774,
+          "std": 0.1090679194938671,
+          "min": 1.0647968768441036,
+          "max": 1.3610521105697688
+        },
+        "turn_radians": {
+          "n": 3,
+          "mean": 2.121570297806218,
+          "std": 0.07282714825402654,
+          "min": 2.0343933257611146,
+          "max": 2.212654277751945
+        },
+        "degenerate_steps": 0,
+        "endpoint_cosine_distance": 0.6845066876196095
+      },
+      "interpretation": "Measurements only; no authorship, fidelity, readability or humanization verdict."
+    },
+    "shuffled": {
+      "schema_version": "1.0",
+      "document_id": "invented-bus-shuffled",
+      "text_sha256": "cc43d71f050344821dc3c9cd82529ad91505ba2056c2f7fdba4cdf640ff3ba6d",
+      "source_family": "invented-bus-smoke-v1",
+      "units": 5,
+      "dimension": 384,
+      "provenance": {
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "layer": "last_hidden_state",
+        "pooling": "attention-mask-mean-then-L2",
+        "precision": "float32 CPU; downstream geometry float64",
+        "segmentation_revision": "explicit-sentence-list-v1"
+      },
+      "cloud": {
+        "pairwise_cosine_distance": {
+          "n": 10,
+          "mean": 0.7630810964572177,
+          "std": 0.10053792528746557,
+          "min": 0.5668961944684792,
+          "max": 0.9262314238432112
+        },
+        "centered_effective_rank": 3.911918304030324,
+        "centered_stable_rank": 3.141842876320516
+      },
+      "trajectory": {
+        "lag_cosine_distance": {
+          "1": {
+            "n": 4,
+            "mean": 0.7626399126279568,
+            "std": 0.07025861571887543,
+            "min": 0.6848325098006143,
+            "max": 0.8625204640694745
+          },
+          "2": {
+            "n": 3,
+            "mean": 0.7723329235133171,
+            "std": 0.15115685789217598,
+            "min": 0.5668961944684792,
+            "max": 0.9262314238432112
+          },
+          "3": {
+            "n": 2,
+            "mean": 0.7618758229077609,
+            "std": 0.07736913528815131,
+            "min": 0.6845066876196095,
+            "max": 0.8392449581959122
+          }
+        },
+        "chord_step": {
+          "n": 4,
+          "mean": 1.2337247340426154,
+          "std": 0.05659598808565603,
+          "min": 1.1703268857892777,
+          "max": 1.3134081346401616
+        },
+        "turn_radians": {
+          "n": 3,
+          "mean": 2.091370358838567,
+          "std": 0.10464802837003769,
+          "min": 1.9964496627174357,
+          "max": 2.237163615167495
+        },
+        "degenerate_steps": 0,
+        "endpoint_cosine_distance": 0.7395008977048766
+      },
+      "interpretation": "Measurements only; no authorship, fidelity, readability or humanization verdict."
+    }
+  },
+  "limitations": [
+    "Invented synthetic smoke only, not a human/AI benchmark.",
+    "Semantic similarity is not factual preservation: changed quantities and removed causal uncertainty are deliberate corruptions.",
+    "No generation, detector, Colab, GPU, provider calls, training or private corpus.",
+    "Mean pooled sentence embeddings ignore document context; geometry is descriptive, not a quality objective."
+  ]
+}

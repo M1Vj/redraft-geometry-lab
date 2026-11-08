@@ -1,0 +1,155 @@
+{
+  "hub_metadata_sha256": "179c985139b65a9b100c9ae432ba7da59ad2c872c9395c5312506163aafda19f",
+  "official_weight_lfs_sha256": "d0d559c47d5f71b1d280b13b62a2657f3e3bc70c0786f9ab91a36545e6a8f693",
+  "model": "intfloat/e5-base-v2",
+  "revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+  "license": "MIT model-card declaration; no separate LICENSE in selected inventory",
+  "device": "cpu",
+  "python": "3.12.14",
+  "versions": {
+    "torch": "2.9.0+cpu",
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0",
+    "numpy": "2.5.4",
+    "huggingface-hub": "0.36.2"
+  },
+  "model_files": {
+    "README.md": {
+      "bytes": 67561,
+      "sha256": "127d92b493963c5e7f74fcad5190546e19e404e5ff5b5c0c606dbcda57ca530e"
+    },
+    "config.json": {
+      "bytes": 650,
+      "sha256": "01cc39aa39538a8179aa131c8a16adc03b506c92009f091502e4eb0c702f5f78"
+    },
+    "model.safetensors": {
+      "bytes": 437955512,
+      "sha256": "d0d559c47d5f71b1d280b13b62a2657f3e3bc70c0786f9ab91a36545e6a8f693"
+    },
+    "special_tokens_map.json": {
+      "bytes": 125,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "tokenizer.json": {
+      "bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    "tokenizer_config.json": {
+      "bytes": 314,
+      "sha256": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544"
+    },
+    "vocab.txt": {
+      "bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  },
+  "minilm_record_sha256": "81aebbf2b83004f8d8f2c3ab7ce042a871c93d60a0896bf7ebf27cb5f5f5479e",
+  "source_sentences": [
+    "A fictional town tested a new bus timetable for two weeks. ",
+    "The trial involved twelve buses on three routes. ",
+    "Average waiting time fell from ten minutes to eight minutes. ",
+    "The observers did not establish that the timetable caused the change. ",
+    "Rain and school holidays may also have affected passenger demand."
+  ],
+  "input_prefix": "query: ",
+  "per_sentence_tokens_including_prefix_and_special_tokens": [
+    16,
+    13,
+    15,
+    16,
+    15
+  ],
+  "input_token_limit": 512,
+  "available_ram_kib_before_import": 2380500,
+  "peak_process_rss_kib": 667624,
+  "inference_analysis_seconds": 0.21354269981384277,
+  "diagnostics": {
+    "schema_version": "1.0",
+    "document_id": "invented-bus-original",
+    "text_sha256": "548917aed537b388b5228d5c184bb2ae9fcc9e41a7364a3f3a5b41eb84b98cdf",
+    "source_family": "invented-bus-smoke-v1",
+    "units": 5,
+    "dimension": 768,
+    "provenance": {
+      "encoder": "intfloat/e5-base-v2",
+      "revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+      "tokenizer_revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+      "layer": "last_hidden_state",
+      "pooling": "query-prefix;attention-mask-mean-then-L2",
+      "precision": "float32 CPU; downstream geometry float64",
+      "segmentation_revision": "explicit-sentence-list-v1"
+    },
+    "cloud": {
+      "pairwise_cosine_distance": {
+        "n": 10,
+        "mean": 0.23914360487400055,
+        "std": 0.023660155343095065,
+        "min": 0.1888636536656867,
+        "max": 0.2719356490886008
+      },
+      "centered_effective_rank": 3.9161994475407274,
+      "centered_stable_rank": 2.9853123469155465
+    },
+    "trajectory": {
+      "lag_cosine_distance": {
+        "1": {
+          "n": 4,
+          "mean": 0.22545984441769334,
+          "std": 0.02762950819795566,
+          "min": 0.1888636536656867,
+          "max": 0.2666394828690428
+        },
+        "2": {
+          "n": 3,
+          "mean": 0.24974825326412045,
+          "std": 0.017606092321202745,
+          "min": 0.2288692944902606,
+          "max": 0.2719356490886008
+        },
+        "3": {
+          "n": 2,
+          "mean": 0.24877737336248673,
+          "std": 0.012830096703573712,
+          "min": 0.23594727665891302,
+          "max": 0.26160747006606044
+        }
+      },
+      "chord_step": {
+        "n": 4,
+        "mean": 0.6702523349861192,
+        "std": 0.041006051761189856,
+        "min": 0.6145952386175577,
+        "max": 0.7302595194436603
+      },
+      "turn_radians": {
+        "n": 3,
+        "mean": 2.0553737288788674,
+        "std": 0.018178324992257692,
+        "min": 2.0360712106299212,
+        "max": 2.0797299817545474
+      },
+      "degenerate_steps": 0,
+      "endpoint_cosine_distance": 0.24279716455189693
+    },
+    "interpretation": "Measurements only; no authorship, fidelity, readability or humanization verdict."
+  },
+  "comparison": {
+    "schema_version": "1.0",
+    "document_id": "invented-bus-original",
+    "text_sha256": "548917aed537b388b5228d5c184bb2ae9fcc9e41a7364a3f3a5b41eb84b98cdf",
+    "pairs": 10,
+    "left_dimension": 384,
+    "right_dimension": 768,
+    "distance_pearson": 0.45028912119975967,
+    "distance_mean_absolute_difference": 0.5239374915832171,
+    "undefined_reason": null,
+    "interpretation": "Agreement of aligned within-space relations, not coordinate reconstruction or semantic equivalence."
+  },
+  "limitations": [
+    "Five invented aligned sentences; no human/AI dataset or validity evidence.",
+    "Different training, tokenization, prefix, pooling context and dimensions confound any apparent agreement.",
+    "Ten pair distances share only five units; no independent-sample significance claim.",
+    "No reconstruction, trained humanizer, generation, detector, Colab or paid calls."
+  ]
+}

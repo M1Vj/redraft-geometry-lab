@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redraft-geometry-lab"
+version = "0.1.0"
+description = "Offline, provenance-aware text geometry and revision research primitives"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0,<3"]
+
+[project.scripts]
+redraft-geometry = "redraft_geometry_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
