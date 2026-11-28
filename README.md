@@ -2,6 +2,8 @@
 
 Private research and advancement workspace for faithful revision, discourse structure, and text-representation geometry. This is an **executable research prototype**, not a trained humanizer, a validated human/AI detector, or evidence of detector bypass.
 
+See the [project journal](JOURNAL.md) for current evidence, experimental limits and handoff notes.
+
 The first implementation keeps two questions separate:
 
 1. What changes when sentence embeddings are rearranged, and which measurements ignore order?
