@@ -54,7 +54,9 @@ jobs:
           if discovered < 80:
               raise SystemExit(f"Expected at least 80 source tests; found {discovered}")
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          print(f"Minimum-runtime receipt: {result.testsRun} executed, {len(result.skipped)} skipped")
-          if not result.wasSuccessful() or result.testsRun != discovered or result.skipped:
+          print(f"Minimum-runtime receipt: {result.testsRun} executed, {len(result.skipped)} skipped, "
+                f"{len(result.expectedFailures)} expected failures")
+          if (not result.wasSuccessful() or result.testsRun != discovered
+                  or result.skipped or result.expectedFailures):
               raise SystemExit(1)
           PY
