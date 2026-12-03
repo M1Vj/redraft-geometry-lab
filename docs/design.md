@@ -16,7 +16,7 @@ Cosine distance is `1 - dot(unit_i, unit_j)`. Cloud statistics use all strict up
 
 Trajectory steps are differences of successive unit rows. Turning angle is arccos of normalized adjacent step dot products. Zero/near-zero steps (norm <=1e-12) have no defined turn; they are counted and excluded, with null summaries when no valid values exist. Lags 1,2,3 are reported separately; an unavailable lag is null, not zero. Reversal may preserve many summaries and some shuffles may be symmetric; these are incomplete descriptors, not full reconstructions.
 
-Cross-space comparison requires identical document/family/hash, ordered IDs, per-unit hashes, spans, text length and segmentation revision. Dimensions can differ. Pearson correlation compares each encoder's aligned upper-triangle distance vector. Constant or insufficient distances produce null correlation. Mean absolute distance discrepancy is also reported, but neither result proves semantic equivalence or an invertible map. No coordinate alignment or reconstruction model is learned.
+Cross-space comparison requires identical document/family/hash, ordered IDs, per-unit hashes, spans, text length and segmentation revision. Dimensions can differ. Pearson correlation compares each encoder's aligned upper-triangle distance vector. Constant or insufficient distances produce null correlation. Small but varying computed distances are not discarded by their absolute scale. This describes the computed distances, not whether variation near numerical precision is meaningful. Mean absolute distance discrepancy is also reported, but neither result proves semantic equivalence or an invertible map. No coordinate alignment or reconstruction model is learned.
 
 ## Evaluation units
 
