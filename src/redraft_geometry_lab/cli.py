@@ -22,7 +22,14 @@ def load(path):
             if k in out: raise ValidationError("duplicate JSON key")
             out[k] = v
         return out
-    return json.loads(data.decode("utf-8-sig"), parse_constant=reject_constant, object_pairs_hook=unique_pairs)
+    text = data.decode("utf-8-sig")
+    try:
+        return json.loads(text, parse_constant=reject_constant, object_pairs_hook=unique_pairs)
+    except (ValidationError, json.JSONDecodeError):
+        raise
+    except (ValueError, RecursionError) as exc:
+        # Keep runtime conversion and nesting limits; report them as local input errors.
+        raise ValidationError("input exceeds local JSON decoder limits") from exc
 
 
 def main(argv=None):
