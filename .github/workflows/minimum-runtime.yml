@@ -60,3 +60,9 @@ jobs:
                   or result.skipped or result.expectedFailures):
               raise SystemExit(1)
           PY
+
+      - name: Build and verify the installed CLI
+        run: |
+          export SOURCE_DATE_EPOCH
+          SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          bash tests/installed-cli-smoke.sh "$PWD/.ci-venv/bin/python"
