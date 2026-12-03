@@ -45,6 +45,10 @@ The verified main and PR trees contain no tracked workflow or conventional deplo
 
 ## Entries
 
+### 2026-12-03 — Check the installed entry point separately
+
+[Issue #11](https://github.com/M1Vj/redraft-geometry-lab/issues/11) tracks the gap after `c5f7db6e4fb61bf38689ee11cfecaf0025b8f115`: source imports alone did not verify an installed wheel. Two local builds reconstructed from the pinned CLI source closure agreed at SHA-256 `5f030f57fe9b9a903e6579fe23a1a8912dbae3221cc49e6b9da7433280d08a12` when given one fixed timestamp; both installed launchers accepted the synthetic fixture and reported ordinary bad JSON cleanly outside the checkout. This was a subset rehearsal on Python 3.12.16, not a release or a full-tree minimum-runtime result. The new CI step tests the actual checkout independently. No package was published or model run.
+
 ### 2026-12-03 — Report local JSON decoder limits consistently
 
 [Issue #9](https://github.com/M1Vj/redraft-geometry-lab/issues/9) covers a CLI error-reporting gap at `7bf5d03481b209d5c40f02445f52f7d29ba0298a`. Simulated decoder limit exceptions now return the existing input-error format, without relaxing limits or masking downstream exceptions. All nine local CLI tests passed on Python 3.12.16; an ordinary malformed file still returned exit 2. No models or research artifacts were used.
