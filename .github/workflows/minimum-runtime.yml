@@ -42,11 +42,19 @@ jobs:
           python - <<'PY'
           import platform
           import sys
+          import unittest
           import numpy as np
           if sys.version_info[:3] != (3, 11, 18) or np.__version__ != "2.0.0":
               raise SystemExit("Unexpected minimum-runtime versions")
           if platform.system() != "Linux" or platform.machine() != "x86_64":
               raise SystemExit("Unexpected minimum-runtime platform")
           print(f"CPython {platform.python_version()}, NumPy {np.__version__}, {platform.machine()}")
+          suite = unittest.defaultTestLoader.discover("tests")
+          discovered = suite.countTestCases()
+          if discovered < 80:
+              raise SystemExit(f"Expected at least 80 source tests; found {discovered}")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          print(f"Minimum-runtime receipt: {result.testsRun} executed, {len(result.skipped)} skipped")
+          if not result.wasSuccessful() or result.testsRun != discovered or result.skipped:
+              raise SystemExit(1)
           PY
-          python -m unittest discover -s tests -v
