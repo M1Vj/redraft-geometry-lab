@@ -33,7 +33,7 @@ trap 'rm -rf -- "$scratch"' EXIT
 unset PYTHONPATH
 
 "$python" -m pip --isolated --no-cache-dir install --disable-pip-version-check --index-url https://pypi.org/simple \
-  --no-deps --only-binary=:all: --require-hashes -r "$repo/tests/minimum-build-runtime.txt"
+  --force-reinstall --no-deps --only-binary=:all: --require-hashes -r "$repo/tests/minimum-build-runtime.txt"
 "$python" -m pip --isolated --no-cache-dir wheel --disable-pip-version-check --no-index --no-deps \
   --no-build-isolation --wheel-dir "$scratch" "$repo"
 shopt -s nullglob
