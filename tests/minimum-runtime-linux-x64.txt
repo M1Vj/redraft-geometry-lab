@@ -1,0 +1,2 @@
+# PyPI NumPy 2.0.0, CPython 3.11, manylinux x86_64 wheel.
+numpy==2.0.0 --hash=sha256:a7039a136017eaa92c1848152827e1424701532ca8e8967fe480fe1569dae581

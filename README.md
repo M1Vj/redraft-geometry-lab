@@ -28,6 +28,8 @@ The plan validator checks declarations, not their truth. A valid plan does not a
 
 Python 3.11+ and NumPy 2.x are declared. The initial tested environment is documented in [validation](docs/validation.md); other versions are not thereby verified.
 
+The [minimum-runtime workflow](.github/workflows/minimum-runtime.yml) checks PRs and pushes to `main` with Python 3.11.18 and the [hash-pinned NumPy 2.0.0 Linux x86_64 wheel](tests/minimum-runtime-linux-x64.txt). It runs the checkout’s source tests through `PYTHONPATH=src` in a clean virtual environment and fails if discovery drops below the original 80 tests or anything is skipped or marked as an expected failure. It does not validate package installation, other platform or version combinations, or model inference.
+
 ```sh
 python -m pip install -e .
 python -m unittest discover -s tests -v
