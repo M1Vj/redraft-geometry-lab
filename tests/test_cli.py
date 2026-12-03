@@ -1,3 +1,5 @@
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import json
 import os
 from pathlib import Path
@@ -5,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from helpers import record,plan
 
 class CLITests(unittest.TestCase):
@@ -46,6 +49,38 @@ class CLITests(unittest.TestCase):
             self.assertEqual(result.returncode,2,result.stderr)
             self.assertEqual(result.stdout,"")
             self.assertNotIn("Traceback",result.stderr)
+
+    def test_decoder_limits_are_safe_input_errors(self):
+        from redraft_geometry_lab import cli
+
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "input.json"
+            source.write_text("{}", encoding="utf-8")
+            for error in (ValueError, RecursionError):
+                with self.subTest(decoder_error=error.__name__):
+                    stdout, stderr = io.StringIO(), io.StringIO()
+                    with (
+                        mock.patch.object(cli.json, "loads", side_effect=error("internal detail")),
+                        redirect_stdout(stdout),
+                        redirect_stderr(stderr),
+                    ):
+                        code = cli.main(["analyze", str(source)])
+                    self.assertEqual(code, 2)
+                    self.assertEqual(stdout.getvalue(), "")
+                    self.assertEqual(json.loads(stderr.getvalue()), {
+                        "error": "ValidationError",
+                        "message": "input exceeds local JSON decoder limits",
+                    })
+
+    def test_unrelated_value_error_is_not_masked_as_decoder_limit(self):
+        from redraft_geometry_lab import cli
+
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "input.json"
+            source.write_text("{}", encoding="utf-8")
+            with mock.patch.object(cli, "analyze", side_effect=ValueError("unrelated")):
+                with self.assertRaisesRegex(ValueError, "unrelated"):
+                    cli.main(["analyze", str(source)])
 
     def test_missing_file_hides_path(self):
         p=subprocess.run([sys.executable,"-m","redraft_geometry_lab.cli","analyze","/unavailable/private-path"],capture_output=True,text=True,timeout=15)

@@ -45,6 +45,10 @@ The verified main and PR trees contain no tracked workflow or conventional deplo
 
 ## Entries
 
+### 2026-12-03 — Report local JSON decoder limits consistently
+
+[Issue #9](https://github.com/M1Vj/redraft-geometry-lab/issues/9) covers a CLI error-reporting gap at `7bf5d03481b209d5c40f02445f52f7d29ba0298a`. Simulated decoder limit exceptions now return the existing input-error format, without relaxing limits or masking downstream exceptions. All nine local CLI tests passed on Python 3.12.16; an ordinary malformed file still returned exit 2. No models or research artifacts were used.
+
 ### 2026-12-03 — Fix small-distance correlation
 
 [Issue #7](https://github.com/M1Vj/redraft-geometry-lab/issues/7) reproduces a software bug at `507e23a444a32ed22abecfdce4a89b1c0f6c6552`: a fixed norm-product cutoff returned null on varying synthetic distances. The fix keeps true constant and insufficient cases undefined. The focused 14 geometry tests pass on Python 3.12.16 and NumPy 2.3.5. This is an offline software check only; historical results and model artifacts are untouched. The required minimum-runtime run verifies the exact PR candidate separately.
