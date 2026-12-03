@@ -29,6 +29,36 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(compare_spaces(a,b)["right_dimension"], 5)
         self.assertAlmostEqual(compare_spaces(a,b)["distance_pearson"], 1)
 
+
+    def test_nearby_nonconstant_distances_have_pearson_correlation(self):
+        def angular_record(angles):
+            return record(np.column_stack([np.cos(angles), np.sin(angles)]).tolist())
+
+        def distances(data):
+            vectors = EmbeddingRecord.from_dict(data).vectors
+            return (1.0 - vectors @ vectors.T)[np.triu_indices(len(vectors), 1)]
+
+        for scale in (1e-4, 3e-4, 1e-3, 1e-2):
+            with self.subTest(scale=scale):
+                a = angular_record(scale * np.array([0.0, 1.0, 4.0, 9.0]))
+                b = angular_record(scale * np.array([0.0, 2.0, 3.0, 8.0]))
+                x, y = distances(a), distances(b)
+                self.assertGreater(np.ptp(x), 0)
+                self.assertGreater(np.ptp(y), 0)
+                same = compare_spaces(a, a)
+                self.assertIsNotNone(same["distance_pearson"])
+                self.assertAlmostEqual(same["distance_pearson"], 1.0)
+                self.assertIsNone(same["undefined_reason"])
+                expected = float(np.corrcoef(x, y)[0, 1])
+                self.assertLess(expected, 0.99)
+                self.assertAlmostEqual(compare_spaces(a, b)["distance_pearson"], expected)
+                self.assertAlmostEqual(compare_spaces(b, a)["distance_pearson"], expected)
+
+        constant = record(np.eye(4).tolist())
+        small = angular_record(1e-4 * np.array([0.0, 1.0, 4.0, 9.0]))
+        self.assertIsNone(compare_spaces(constant, small)["distance_pearson"])
+        self.assertIsNone(compare_spaces(small, constant)["distance_pearson"])
+
     def test_positive_row_scaling(self):
         a = record(); b = copy.deepcopy(a)
         b["vectors"] = (np.array(a["vectors"]) * np.arange(1,6)[:,None]).tolist()

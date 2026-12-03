@@ -64,9 +64,16 @@ def compare_spaces(left, right):
     n = len(left.sentence_ids)
     ix = np.triu_indices(n, 1)
     a, b = _rdm(left)[ix], _rdm(right)[ix]
-    ac, bc = a - a.mean(), b - b.mean()
-    denominator = float(np.linalg.norm(ac) * np.linalg.norm(bc))
-    correlation = None if denominator <= 1e-12 else float(np.clip(np.dot(ac, bc) / denominator, -1, 1))
+    correlation = None
+    if len(a) >= 2 and np.ptp(a) > 0 and np.ptp(b) > 0:
+        # Pearson depends on relative variation, not absolute distance magnitude.
+        # Shift before centering to retain variation near a shared offset.
+        ac, bc = a - a[0], b - b[0]
+        ac -= ac.mean()
+        bc -= bc.mean()
+        ac /= np.linalg.norm(ac)
+        bc /= np.linalg.norm(bc)
+        correlation = float(np.clip(np.dot(ac, bc), -1.0, 1.0))
     return {"schema_version": "1.0", "document_id": left.document_id, "text_sha256": left.text_sha256,
             "pairs": len(a), "left_dimension": left.vectors.shape[1], "right_dimension": right.vectors.shape[1],
             "distance_pearson": correlation, "distance_mean_absolute_difference": float(np.mean(np.abs(a - b))),

@@ -45,6 +45,10 @@ The verified main and PR trees contain no tracked workflow or conventional deplo
 
 ## Entries
 
+### 2026-12-03 — Fix small-distance correlation
+
+[Issue #7](https://github.com/M1Vj/redraft-geometry-lab/issues/7) reproduces a software bug at `507e23a444a32ed22abecfdce4a89b1c0f6c6552`: a fixed norm-product cutoff returned null on varying synthetic distances. The fix keeps true constant and insufficient cases undefined. The focused 14 geometry tests pass on Python 3.12.16 and NumPy 2.3.5. This is an offline software check only; historical results and model artifacts are untouched. The required minimum-runtime run verifies the exact PR candidate separately.
+
 ### 2026-11-05 — Establish the handoff map
 
 Added a compact journal and README pointer from the README-only main snapshot. Verified authenticated ownership, all four open draft heads/bases and their source documents; no project journal existed in the inspected trees. This change leaves the research branches and main unchanged until separately integrated. Next: review this documentation draft, then resume one research task using its branch-specific evidence.
