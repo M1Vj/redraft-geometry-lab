@@ -1,6 +1,7 @@
 """Source-family splitting and paired equal-family bootstrap."""
 import hashlib
 import math
+import sys
 from fractions import Fraction
 import numpy as np
 from .records import require, nonempty, integer
@@ -36,13 +37,29 @@ def family_split(rows, seed="research-v1", fractions=(0.6, 0.2, 0.2)):
     return {"assignments": out, "seed": seed, "fractions": list(fractions), "warning": "Hash split may be empty or imbalanced; inspect before training. Related source families must be resolved upstream. This is not a domain/generator holdout."}
 
 
-def _finite_mean(values):
-    # Sum before dividing to preserve small terms between opposite signs.
-    try:
-        return math.fsum(values) / len(values)
-    except OverflowError:
-        # A finite mean may have an overflowing sum or intermediate partial.
+def _sum_requires_exact(maximum, count):
+    # Bound every partial sum independently of order, with rounding headroom.
+    return maximum >= sys.float_info.max / (2 * count)
+
+
+def _finite_mean(values, exact=False):
+    if exact:
         return float(sum(Fraction(float(value)) for value in values) / len(values))
+    # Sum before dividing to preserve small terms between opposite signs.
+    return math.fsum(values) / len(values)
+
+
+def _linear_percentile(sorted_values, quantile):
+    # Only interpolate the two endpoints; global scaling can erase the lower
+    # endpoint when the draws span many orders of magnitude.
+    index = quantile * (len(sorted_values) - 1)
+    lower = math.floor(index)
+    upper = math.ceil(index)
+    left, right = float(sorted_values[lower]), float(sorted_values[upper])
+    if left == right:
+        return left
+    weight = Fraction(index - lower)
+    return float(Fraction(left) + weight * (Fraction(right) - Fraction(left)))
 
 
 def paired_family_bootstrap(rows, seed=0, draws=2000, confidence=0.95):
@@ -74,11 +91,16 @@ def paired_family_bootstrap(rows, seed=0, draws=2000, confidence=0.95):
         require(finite_number(difference), "paired difference overflow")
         groups.setdefault(family, []).append(float(difference))
     require(len(groups) >= 2, "at least two independent source families required")
-    means = np.array([_finite_mean(groups[k]) for k in sorted(groups)])
+    means = np.array([
+        _finite_mean(values, _sum_requires_exact(max(map(abs, values)), len(values)))
+        for values in (groups[key] for key in sorted(groups))
+    ])
+    # All samples have the same size and can reuse this conservative bound.
+    exact = _sum_requires_exact(float(np.max(np.abs(means))), len(means))
     rng = np.random.default_rng(seed)
-    estimates = np.array([_finite_mean(means[rng.integers(len(means), size=len(means))]) for _ in range(draws)])
+    estimates = sorted(
+        _finite_mean(means[rng.integers(len(means), size=len(means))], exact)
+        for _ in range(draws)
+    )
     tail = (1 - confidence) / 2
-    # Only scale when linear percentile interpolation risks overflow.
-    scale = float(np.max(np.abs(estimates)))
-    interval_scale = scale if scale > np.finfo(float).max / 2 else 1.0
-    return {"estimand": "equal-source-family mean of paired candidate-minus-baseline differences", "families": len(groups), "pairs": len(rows), "mean_difference": _finite_mean(means), "confidence": confidence, "percentile_interval": [float(x) for x in (np.quantile(estimates / interval_scale, [tail, 1-tail]) * interval_scale)], "draws": draws, "seed": seed, "warning": "Descriptive percentile bootstrap; not a guarantee, causal effect, or correction for multiple/adaptive comparisons. Positive is better only for metrics defined that way."}
+    return {"estimand": "equal-source-family mean of paired candidate-minus-baseline differences", "families": len(groups), "pairs": len(rows), "mean_difference": _finite_mean(means, exact), "confidence": confidence, "percentile_interval": [_linear_percentile(estimates, q) for q in (tail, 1-tail)], "draws": draws, "seed": seed, "warning": "Descriptive percentile bootstrap; not a guarantee, causal effect, or correction for multiple/adaptive comparisons. Positive is better only for metrics defined that way."}

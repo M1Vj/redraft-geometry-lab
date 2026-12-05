@@ -72,6 +72,26 @@ class EvaluationTests(unittest.TestCase):
                         reference = result
                     self.assertEqual(result, reference)
 
+    def test_bootstrap_overflow_risk_is_order_independent(self):
+        values = (1e308, 1e308, -4.451828680704652e307)
+        family_mean = float(sum(map(Fraction, values)) / len(values))
+        expected = family_mean / 2
+        results = []
+        for order in set(permutations(values)):
+            rows = [dict(id=str(i), source_family="a", baseline=0, candidate=v)
+                    for i, v in enumerate(order)]
+            rows.append(dict(id="zero", source_family="b", baseline=0, candidate=0))
+            results.append(paired_family_bootstrap(rows, seed=7, draws=100))
+        self.assertTrue(all(result["mean_difference"] == expected for result in results))
+        self.assertTrue(all(result == results[0] for result in results))
+        self.assertEqual(results[0]["percentile_interval"], [0.0, family_mean])
+
+    def test_bootstrap_percentile_preserves_tiny_endpoint(self):
+        rows = [dict(id=str(i), source_family=str(i), baseline=0, candidate=v)
+                for i, v in enumerate((1e-100, 1e308))]
+        result = paired_family_bootstrap(rows, seed=7, draws=100)
+        self.assertEqual(result["percentile_interval"], [1e-100, 1e308])
+
     def test_bootstrap_refusals(self):
         row={"id":"x","source_family":"a","baseline":0,"candidate":1}
         for rows in [[row], [row,row], [row,dict(row,id="y",source_family="b",candidate=float("inf"))], [row,dict(row,id="y",source_family="b",candidate=True)]]:
