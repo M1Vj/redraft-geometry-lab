@@ -1,4 +1,6 @@
 import copy
+from fractions import Fraction
+from itertools import permutations
 import unittest
 from redraft_geometry_lab import family_split, paired_family_bootstrap, ValidationError
 from redraft_geometry_lab.plans import validate_plan, preservation_prompt
@@ -54,6 +56,22 @@ class EvaluationTests(unittest.TestCase):
                         self.assertEqual(result["mean_difference"], expected)
                         self.assertEqual(result["percentile_interval"], [expected, expected])
 
+    def test_bootstrap_preserves_small_residual_under_cancellation(self):
+        for big, small in ((1.0, 2**-55), (1e308, 1e-100)):
+            expected = float(Fraction(small) / 6)
+            reference = None
+            for order in permutations((big, small, -big)):
+                with self.subTest(big=big, order=order):
+                    rows = [dict(id=str(i), source_family="a", baseline=0,
+                                 candidate=value) for i, value in enumerate(order)]
+                    rows.append(dict(id="b", source_family="b", baseline=0, candidate=0))
+                    result = paired_family_bootstrap(rows, draws=100, seed=7)
+                    self.assertEqual(result["mean_difference"], expected)
+                    self.assertGreater(result["percentile_interval"][1], expected)
+                    if reference is None:
+                        reference = result
+                    self.assertEqual(result, reference)
+
     def test_bootstrap_refusals(self):
         row={"id":"x","source_family":"a","baseline":0,"candidate":1}
         for rows in [[row], [row,row], [row,dict(row,id="y",source_family="b",candidate=float("inf"))], [row,dict(row,id="y",source_family="b",candidate=True)]]:
@@ -99,3 +117,4 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaises(ValidationError): family_split([],fractions=None)
         with self.assertRaises(ValidationError): paired_family_bootstrap([{ "id":"a","source_family":"a","baseline":0,"candidate":10**400},{"id":"b","source_family":"b","baseline":0,"candidate":1}])
         with self.assertRaises(ValidationError): paired_family_bootstrap([{ "id":"a","source_family":"a","baseline":-10**308,"candidate":10**308},{"id":"b","source_family":"b","baseline":0,"candidate":1}])
+

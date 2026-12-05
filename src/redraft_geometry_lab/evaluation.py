@@ -36,6 +36,15 @@ def family_split(rows, seed="research-v1", fractions=(0.6, 0.2, 0.2)):
     return {"assignments": out, "seed": seed, "fractions": list(fractions), "warning": "Hash split may be empty or imbalanced; inspect before training. Related source families must be resolved upstream. This is not a domain/generator holdout."}
 
 
+def _finite_mean(values):
+    # Sum before dividing to preserve small terms between opposite signs.
+    try:
+        return math.fsum(values) / len(values)
+    except OverflowError:
+        # A finite mean may have an overflowing sum or intermediate partial.
+        return float(sum(Fraction(float(value)) for value in values) / len(values))
+
+
 def paired_family_bootstrap(rows, seed=0, draws=2000, confidence=0.95):
     integer(seed, "seed")
     integer(draws, "draws", 100)
@@ -65,11 +74,11 @@ def paired_family_bootstrap(rows, seed=0, draws=2000, confidence=0.95):
         require(finite_number(difference), "paired difference overflow")
         groups.setdefault(family, []).append(float(difference))
     require(len(groups) >= 2, "at least two independent source families required")
-    # Scaling avoids overflow in means while retaining the equal-family estimand.
-    means = np.array([np.mean(np.asarray(groups[k]) / max(1.0, max(abs(x) for x in groups[k]))) * max(1.0, max(abs(x) for x in groups[k])) for k in sorted(groups)])
-    scale = max(1.0, float(np.max(np.abs(means))))
-    normalized = means / scale
+    means = np.array([_finite_mean(groups[k]) for k in sorted(groups)])
     rng = np.random.default_rng(seed)
-    estimates = np.array([normalized[rng.integers(len(means), size=len(means))].mean() for _ in range(draws)])
+    estimates = np.array([_finite_mean(means[rng.integers(len(means), size=len(means))]) for _ in range(draws)])
     tail = (1 - confidence) / 2
-    return {"estimand": "equal-source-family mean of paired candidate-minus-baseline differences", "families": len(groups), "pairs": len(rows), "mean_difference": float(normalized.mean() * scale), "confidence": confidence, "percentile_interval": [float(x) for x in (np.quantile(estimates, [tail, 1-tail]) * scale)], "draws": draws, "seed": seed, "warning": "Descriptive percentile bootstrap; not a guarantee, causal effect, or correction for multiple/adaptive comparisons. Positive is better only for metrics defined that way."}
+    # Only scale when linear percentile interpolation risks overflow.
+    scale = float(np.max(np.abs(estimates)))
+    interval_scale = scale if scale > np.finfo(float).max / 2 else 1.0
+    return {"estimand": "equal-source-family mean of paired candidate-minus-baseline differences", "families": len(groups), "pairs": len(rows), "mean_difference": _finite_mean(means), "confidence": confidence, "percentile_interval": [float(x) for x in (np.quantile(estimates / interval_scale, [tail, 1-tail]) * interval_scale)], "draws": draws, "seed": seed, "warning": "Descriptive percentile bootstrap; not a guarantee, causal effect, or correction for multiple/adaptive comparisons. Positive is better only for metrics defined that way."}
