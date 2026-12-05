@@ -1,6 +1,7 @@
 """Source-family splitting and paired equal-family bootstrap."""
 import hashlib
 import math
+from fractions import Fraction
 import numpy as np
 from .records import require, nonempty, integer
 
@@ -49,7 +50,18 @@ def paired_family_bootstrap(rows, seed=0, draws=2000, confidence=0.95):
         family = nonempty(row.get("source_family"), "source_family")
         values = [row.get(k) for k in ("baseline", "candidate")]
         require(all(finite_number(x) for x in values), "paired metrics must be finite numbers")
-        difference = values[1] - values[0]
+        baseline, candidate = values
+        if type(baseline) is not type(candidate) and any(
+            type(value) is int and abs(value) > 2**53 for value in values
+        ):
+            # Subtract exact representations before rounding to float;
+            # converting an adjacent integer first can erase the difference.
+            try:
+                difference = float(Fraction(candidate) - Fraction(baseline))
+            except OverflowError:
+                difference = math.inf
+        else:
+            difference = candidate - baseline
         require(finite_number(difference), "paired difference overflow")
         groups.setdefault(family, []).append(float(difference))
     require(len(groups) >= 2, "at least two independent source families required")

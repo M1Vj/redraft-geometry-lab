@@ -32,6 +32,28 @@ class EvaluationTests(unittest.TestCase):
         a=paired_family_bootstrap(rows,draws=100)
         self.assertEqual(a["percentile_interval"],[1,1])
 
+    def test_bootstrap_mixed_numeric_precision(self):
+        # The float stores the boundary exactly, but the adjacent odd int
+        # rounds to that float if converted before subtraction.
+        for shift in range(53, 65):
+            for sign in (-1, 1):
+                for reverse in (False, True):
+                    n = sign * (2**shift)
+                    baseline, candidate = n + sign, float(n)
+                    expected = -sign
+                    if reverse:
+                        baseline, candidate = candidate, baseline
+                        expected = -expected
+                    with self.subTest(n=n, reverse=reverse):
+                        rows = [
+                            dict(id=str(i), source_family=str(i),
+                                 baseline=baseline, candidate=candidate)
+                            for i in range(2)
+                        ]
+                        result = paired_family_bootstrap(rows, draws=100)
+                        self.assertEqual(result["mean_difference"], expected)
+                        self.assertEqual(result["percentile_interval"], [expected, expected])
+
     def test_bootstrap_refusals(self):
         row={"id":"x","source_family":"a","baseline":0,"candidate":1}
         for rows in [[row], [row,row], [row,dict(row,id="y",source_family="b",candidate=float("inf"))], [row,dict(row,id="y",source_family="b",candidate=True)]]:
