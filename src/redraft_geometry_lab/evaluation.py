@@ -49,17 +49,15 @@ def _finite_mean(values, exact=False):
     return math.fsum(values) / len(values)
 
 
-def _linear_percentile(sorted_values, quantile):
+def _linear_percentile(sorted_values, quantile, denominator):
     # Only interpolate the two endpoints; global scaling can erase the lower
     # endpoint when the draws span many orders of magnitude.
     index = quantile * (len(sorted_values) - 1)
     lower = math.floor(index)
     upper = math.ceil(index)
-    left, right = float(sorted_values[lower]), float(sorted_values[upper])
-    if left == right:
-        return left
+    left, right = sorted_values[lower], sorted_values[upper]
     weight = Fraction(index - lower)
-    return float(Fraction(left) + weight * (Fraction(right) - Fraction(left)))
+    return float((left + weight * (right - left)) / denominator)
 
 
 def _exact_difference(baseline, candidate):
@@ -75,7 +73,7 @@ def _exact_difference(baseline, candidate):
     return candidate - baseline
 
 
-def _family_means_from_rows(rows):
+def _grouped_differences(rows):
     require(isinstance(rows, list), "rows must be a list")
     groups, seen = {}, set()
     for row in rows:
@@ -90,23 +88,24 @@ def _family_means_from_rows(rows):
         require(finite_number(difference), "paired difference overflow")
         groups.setdefault(family, []).append(float(difference))
     require(len(groups) >= 2, "at least two independent source families required")
-    means = np.array([
-        _finite_mean(values, _sum_requires_exact(max(map(abs, values)), len(values)))
-        for values in (groups[key] for key in sorted(groups))
-    ], dtype=np.float64)
-    return groups, means
+    return [groups[key] for key in sorted(groups)]
 
 
 def paired_family_bootstrap(rows, seed=0, draws=2000, confidence=0.95):
     integer(seed, "seed")
     integer(draws, "draws", 100)
     require(finite_number(confidence) and 0 < confidence < 1, "confidence must be between zero and one")
-    groups, means = _family_means_from_rows(rows)
-    # All samples have the same size and can reuse this conservative bound.
-    exact = _sum_requires_exact(float(np.max(np.abs(means))), len(means))
+    groups = _grouped_differences(rows)
+    # Rounding each family mean can erase a residual before opposite signs meet.
+    # Carry a shared denominator so each draw only sums Python integers.
+    means = [sum(map(Fraction, values)) / len(values) for values in groups]
+    common = math.lcm(*(mean.denominator for mean in means))
+    weights = [mean.numerator * (common // mean.denominator) for mean in means]
+    count = len(weights)
+    denominator = common * count
     rng = np.random.default_rng(seed)
     estimates = sorted(
-        _finite_mean(means[rng.integers(len(means), size=len(means))], exact)
+        sum(map(weights.__getitem__, rng.integers(count, size=count).tolist()))
         for _ in range(draws)
     )
     tail = (1 - confidence) / 2
@@ -114,11 +113,11 @@ def paired_family_bootstrap(rows, seed=0, draws=2000, confidence=0.95):
         "estimand": "equal-source-family mean of paired candidate-minus-baseline differences",
         "families": len(groups),
         "pairs": len(rows),
-        "mean_difference": _finite_mean(means, exact),
+        "mean_difference": float(Fraction(sum(weights), denominator)),
         "confidence": confidence,
         "percentile_interval": [
-            _linear_percentile(estimates, tail),
-            _linear_percentile(estimates, 1 - tail),
+            _linear_percentile(estimates, tail, denominator),
+            _linear_percentile(estimates, 1 - tail, denominator),
         ],
         "draws": draws,
         "seed": seed,
@@ -129,7 +128,10 @@ def paired_family_bootstrap(rows, seed=0, draws=2000, confidence=0.95):
 def paired_family_bootstrap_pvalue(rows, seed=20261204, draws=5000, confidence=0.95):
     """Equal-source-family paired bootstrap with exact sign-flip two-sided p-value."""
     base = paired_family_bootstrap(rows, seed=seed, draws=draws, confidence=confidence)
-    _, means = _family_means_from_rows(rows)
+    means = np.array([
+        _finite_mean(values, _sum_requires_exact(max(map(abs, values)), len(values)))
+        for values in _grouped_differences(rows)
+    ], dtype=np.float64)
     n_fam = len(means)
     max_abs = float(np.max(np.abs(means)))
     exact = _sum_requires_exact(max_abs, n_fam)

@@ -120,6 +120,8 @@ redraft-geometry split examples/family-rows.json
 redraft-geometry bootstrap examples/paired-outcomes.json
 ```
 
+The bootstrap point estimate and interval keep the already-formed paired differences exact through family averaging and draws, then round each output to a float. This can change the last bit of a result compared with earlier versions. Pair subtraction and the separate sign-flip p-value calculation are unchanged. Published study outputs were not recomputed.
+
 To run `redraft-geometry` without installing, set `PYTHONPATH=src` and run `python3 -m redraft_geometry_lab.cli`. The [minimum-runtime CI workflow](.github/workflows/minimum-runtime.yml) validates Python 3.11.18 together with the hash-pinned NumPy 2.0.0 Linux x86_64 wheel ([`tests/minimum-runtime-linux-x64.txt`](tests/minimum-runtime-linux-x64.txt)). A new local wheel installation outside the checkout is also evaluated.
 
 ---
