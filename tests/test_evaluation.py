@@ -1,6 +1,9 @@
 import copy
 from fractions import Fraction
 from itertools import permutations
+import math
+
+import numpy as np
 import unittest
 import warnings
 from redraft_geometry_lab import family_split, paired_family_bootstrap, paired_family_bootstrap_pvalue, ValidationError
@@ -72,6 +75,41 @@ class EvaluationTests(unittest.TestCase):
                     if reference is None:
                         reference = result
                     self.assertEqual(result, reference)
+
+    def test_bootstrap_keeps_precision_until_the_point_and_interval_are_returned(self):
+        for scale in (2.0 ** -200, 1.0, 2.0 ** 200):
+            for sign in (-1, 1):
+                for sizes in ((2, 1), (2, 3, 1)):
+                    grouped = [
+                        [sign * scale, sign * math.nextafter(scale, math.inf)],
+                        [-sign * scale] * sizes[1],
+                    ]
+                    if len(sizes) == 3:
+                        grouped.append([0.0])
+                    rows = [
+                        dict(id=f"{family}-{i}", source_family=str(family),
+                             baseline=0.0, candidate=value)
+                        for family, values in enumerate(grouped)
+                        for i, value in enumerate(values)
+                    ]
+                    means = [sum(map(Fraction, values)) / len(values) for values in grouped]
+                    rng = np.random.default_rng(7)
+                    draws = sorted(
+                        sum(means[i] for i in rng.integers(len(means), size=len(means))) / len(means)
+                        for _ in range(100)
+                    )
+
+                    def percentile(q):
+                        index = q * (len(draws) - 1)
+                        lo, hi = math.floor(index), math.ceil(index)
+                        return float(draws[lo] + Fraction(index - lo) * (draws[hi] - draws[lo]))
+
+                    expected = float(sum(means) / len(means))
+                    for order in (rows, list(reversed(rows))):
+                        with self.subTest(scale=scale, sign=sign, sizes=sizes, order=order[0]["id"]):
+                            result = paired_family_bootstrap(order, seed=7, draws=100, confidence=.2)
+                            self.assertEqual(result["mean_difference"], expected)
+                            self.assertEqual(result["percentile_interval"], [percentile(.4), percentile(.6)])
 
     def test_bootstrap_overflow_risk_is_order_independent(self):
         values = (1e308, 1e308, -4.451828680704652e307)
