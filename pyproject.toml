@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redraft-geometry-lab"
+version = "0.2.0"
+description = "Offline, provenance-aware text geometry, semantic-ledger ablation, and bidirectional verification research primitives"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0,<3"]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.6",
+    "transformers>=5.16.1,<5.23.0",
+    "vllm==0.34.0",
+    "datasets>=3.0",
+    "huggingface_hub>=0.27",
+    "hf_transfer>=0.1.9",
+    "accelerate>=1.0",
+    "sentencepiece>=0.2",
+]
+paper = [
+    "matplotlib>=3.9",
+    "scipy>=1.14",
+]
+
+[project.scripts]
+redraft-geometry = "redraft_geometry_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

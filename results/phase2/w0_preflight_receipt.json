@@ -1,0 +1,143 @@
+{
+  "bf16_supported": true,
+  "burst": "W0.1",
+  "checks": {
+    "chat_templates": {
+      "mistral_small_24b": {
+        "has_explicit_system": true,
+        "no_injected_functions": true
+      },
+      "olmo3_7b": {
+        "has_explicit_system": true,
+        "no_injected_functions": true
+      },
+      "qwen35_9b": {
+        "ends_with_closed_think": true,
+        "tail": "'|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'"
+      },
+      "qwen3_14b": {
+        "ends_with_closed_think": true,
+        "tail": "'|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'"
+      },
+      "qwen3_32b": {
+        "ends_with_closed_think": true,
+        "tail": "'|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'"
+      }
+    },
+    "datasets_streaming": {
+      "arxiv": {
+        "columns": [
+          "abstract",
+          "article"
+        ],
+        "ok": true
+      },
+      "cnn_dailymail": {
+        "columns": [
+          "article",
+          "highlights",
+          "id"
+        ],
+        "ok": true
+      },
+      "paws": {
+        "columns": [
+          "id",
+          "label",
+          "sentence1",
+          "sentence2"
+        ],
+        "ok": true
+      },
+      "pubmedqa": {
+        "columns": [
+          "context",
+          "final_decision",
+          "long_answer",
+          "pubid",
+          "question"
+        ],
+        "ok": true
+      },
+      "raid": {
+        "columns": [
+          "adv_source_id",
+          "attack",
+          "decoding",
+          "domain",
+          "generation",
+          "id",
+          "model",
+          "prompt",
+          "repetition_penalty",
+          "source_id"
+        ],
+        "ok": true
+      },
+      "wikibio_hallucination": {
+        "columns": [
+          "annotation",
+          "gpt3_sentences",
+          "gpt3_text",
+          "gpt3_text_samples",
+          "wiki_bio_test_idx",
+          "wiki_bio_text"
+        ],
+        "ok": true
+      },
+      "wikipedia": {
+        "columns": [
+          "id",
+          "text",
+          "title",
+          "url"
+        ],
+        "ok": true
+      }
+    },
+    "minicheck_seq2seq": {
+      "no_id": 3,
+      "ok": true,
+      "p_contradicted": 0.00832,
+      "p_supported": 0.92841,
+      "yes_id": 209
+    },
+    "mistral_double_download_guard": {
+      "mistral_7b": {
+        "has_consolidated_trap": true,
+        "ignore_patterns": [
+          "consolidated.safetensors"
+        ],
+        "sharded_count": 3
+      },
+      "mistral_small_24b": {
+        "has_consolidated_trap": true,
+        "ignore_patterns": [
+          "consolidated.safetensors"
+        ],
+        "sharded_count": 10
+      }
+    },
+    "nli_id2label": {
+      "deberta": {
+        "0": "entailment",
+        "1": "neutral",
+        "2": "contradiction"
+      },
+      "ok": true,
+      "roberta": {
+        "0": "contradiction",
+        "1": "neutral",
+        "2": "entailment"
+      }
+    }
+  },
+  "datasets": "4.8.5",
+  "elapsed_seconds": 70.49,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "python": "3.13.16",
+  "selected_dtype": "torch.bfloat16",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.0",
+  "vram_gb": 101.97
+}

@@ -1,0 +1,13 @@
+{
+  "rfilename": "model.safetensors",
+  "blobId": "d49eff1e4a6f0e3ba5069f21c6d20aad156dd2c9",
+  "size": 90868376,
+  "lfs": {
+    "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "size": 90868376,
+    "pointerSize": 133
+  },
+  "source_url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/revision/1110a243fdf4706b3f48f1d95db1a4f5529b4d41?blobs=true",
+  "retrieved_utc": "2026-11-01T22:41:47Z",
+  "local_sha256_matches_published_lfs_sha256": true
+}

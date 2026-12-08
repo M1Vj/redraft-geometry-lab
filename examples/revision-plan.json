@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_family": "synthetic-uncertainty",
+  "source_length": 120,
+  "discourse_order": [
+    "c1"
+  ],
+  "precedence_constraints": [],
+  "rights_status": "synthetic",
+  "detector_blind_review": true,
+  "geometry_role": "measurement-only",
+  "claims": [
+    {
+      "id": "c1",
+      "proposition": "A synthetic treatment may reduce delay by approximately 2 percentage points; no causal conclusion is established.",
+      "required": true,
+      "source_span": [
+        0,
+        120
+      ],
+      "qualifiers": [
+        "may",
+        "approximately",
+        "no causal conclusion"
+      ],
+      "protected_literals": [
+        "2 percentage points"
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "id": "baseline",
+      "model": "unselected-research-model",
+      "model_revision": "must-resolve-before-execution",
+      "prompt_revision": "published-template",
+      "sampler_revision": "fixed-unselected",
+      "max_calls_per_family": 1,
+      "max_generated_tokens_per_family": 512
+    },
+    {
+      "id": "preservation",
+      "model": "unselected-research-model",
+      "model_revision": "must-resolve-before-execution",
+      "prompt_revision": "preservation-v1",
+      "sampler_revision": "fixed-unselected",
+      "max_calls_per_family": 1,
+      "max_generated_tokens_per_family": 512
+    }
+  ],
+  "review_requirements": [
+    "output_support",
+    "required_source_coverage",
+    "readability",
+    "correction_burden"
+  ]
+}

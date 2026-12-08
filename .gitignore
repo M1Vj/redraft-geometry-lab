@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# Do not commit real prose, embeddings, credentials, or model caches.
+.DS_Store
+private-data/
+model-cache/
+results/phase2/raw_embeddings/
+results/phase2/work/

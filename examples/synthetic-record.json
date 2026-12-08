@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "document_id": "synthetic-path",
+  "source_family": "synthetic-family",
+  "text_sha256": "e49317509d081f527c4c3fc6141b5e14856ee29cb79041b703172cd8198f501c",
+  "text_length": 50,
+  "sentences": [
+    {
+      "id": "s0",
+      "sha256": "2014743056aa245912df93a798f2c679737f1a919f7b0abcee99c4f66bafc2e3",
+      "start": 0,
+      "end": 10
+    },
+    {
+      "id": "s1",
+      "sha256": "c315d4097cd0aade3dfd6c47a479a751e91d95739cbbfcc35d959493c352f72d",
+      "start": 10,
+      "end": 20
+    },
+    {
+      "id": "s2",
+      "sha256": "0d3332b486ab540cb474544e3564cf141ad596abbd3bfbdd864b1be2fb075558",
+      "start": 20,
+      "end": 30
+    },
+    {
+      "id": "s3",
+      "sha256": "f804b125f6b7743399a8b544d9661bf6f1e8b9d25d89976a4e3488ed807b8205",
+      "start": 30,
+      "end": 40
+    },
+    {
+      "id": "s4",
+      "sha256": "cba2cb2b8bf1f22cab07f93577d981d6bea2bea84d36fe8899d19ed01c8d2b44",
+      "start": 40,
+      "end": 50
+    }
+  ],
+  "vectors": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.9,
+      0.3,
+      0.0
+    ],
+    [
+      0.4,
+      0.9,
+      0.1
+    ],
+    [
+      -0.3,
+      0.7,
+      0.4
+    ],
+    [
+      -0.8,
+      -0.1,
+      0.3
+    ]
+  ],
+  "provenance": {
+    "encoder": "synthetic-vectors-no-model",
+    "revision": "fixture-v1",
+    "tokenizer_revision": "fixture-v1",
+    "layer": "not-applicable",
+    "pooling": "hand-constructed",
+    "precision": "float64",
+    "segmentation_revision": "synthetic-v1"
+  },
+  "coverage": {
+    "expected_tokens": 5,
+    "covered_tokens": 5,
+    "truncated": false
+  }
+}

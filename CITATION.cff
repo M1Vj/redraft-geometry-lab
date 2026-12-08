@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, benchmark specification, or empirical findings, please cite it as below."
+title: "Redraft Geometry Lab: Calibrated Bidirectional Verification, Source-Obscured Semantic-Ledger Drafting, and Zero-Confound Text-Trajectory Geometry"
+type: software
+authors:
+  - family-names: "Mabansag"
+    given-names: "Vj Formaran"
+    alias: "M1Vj"
+    orcid: "https://orcid.org/0009-0003-3716-3129"
+    affiliation: "Visayas State University, Department of Computer Science and Technology"
+version: "0.2.0"
+date-released: "2026-12-08"
+repository-code: "https://github.com/M1Vj/redraft-geometry-lab"
+license: Apache-2.0
+keywords:
+  - natural-language-processing
+  - faithful-text-revision
+  - factual-verification
+  - semantic-ledgers
+  - embedding-geometry
+  - matched-null-testing
+  - reproducibility

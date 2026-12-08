@@ -1,0 +1,59 @@
+{
+  "burst": "W1.1",
+  "elapsed_seconds": 31.67,
+  "h1_mutation_bench_v2": {
+    "by_class": {
+      "causal_flip": 200,
+      "certainty_inflation": 200,
+      "entity_role_reversal": 200,
+      "exact_copy_sanity": 100,
+      "faithful_positive_paraphrase": 400,
+      "faithful_positive_paws": 300,
+      "faithful_positive_wikibio": 100,
+      "natural_paws_nonparaphrase": 100,
+      "natural_wikibio_hallucination": 100,
+      "negation_flip": 200,
+      "number_entity_binding_swap": 200,
+      "quantity_swap": 200,
+      "required_claim_omission": 200,
+      "unit_corruption": 200
+    },
+    "dev_noncopy_positives": 286,
+    "dev_pairs": 1024,
+    "exact_copy_sanity_count": 100,
+    "h1_h2_disjoint": true,
+    "jsonl_sha256": "eff12ec7ab2efb30dea0c0191e8bdc611a689daafca633270d454307515b3713",
+    "test_pairs": 1676,
+    "total_pairs": 2700
+  },
+  "h2_120_families": {
+    "a5_mean_abs_word_diff": 1.05,
+    "a5_same_genre_verified": true,
+    "dev_families": 40,
+    "gold_audit_30": 30,
+    "h4_slice_40": 40,
+    "jsonl_sha256": "08d5899620387159f322868b1acfadf335addfe6d3d9995152b05b239a44655d",
+    "test_families": 80,
+    "total_families": 120
+  },
+  "h3_raid_panel": {
+    "ood_test_domains": [
+      "books",
+      "recipes"
+    ],
+    "per_domain_families": {
+      "abstracts": 134,
+      "books": 133,
+      "news": 134,
+      "recipes": 133,
+      "reviews": 133,
+      "wiki": 133
+    },
+    "permuted_controls": 600,
+    "raid_jsonl_sha256": "b212c3587a96a1189fc64cd2da8db966026f05053f2cf66fd8946551b55a1e69",
+    "raid_perm_jsonl_sha256": "8b78d46ea5b0c092248ed1195f995fa7bd4b9976dae3cf7d517f959e0efe4ec0",
+    "total_intact_docs": 2400,
+    "total_source_id_families": 800
+  },
+  "seed": 20261204
+}

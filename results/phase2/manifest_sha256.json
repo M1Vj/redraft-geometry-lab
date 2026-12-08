@@ -1,0 +1,96 @@
+{
+  "analyzer_script_sha256": "6c3a338f49168b6ce0ba7b65f9612d42890b93ad22f85cf0867622e892ff816c",
+  "artifacts": {
+    "figures/fig1_h1_cosine_vs_bidir_blindspots.pdf": {
+      "bytes": 80042,
+      "sha256": "4cd27062d677c58ed94bf91d032c679b8cf0401243fac580fcacb476cc28114a"
+    },
+    "figures/fig1_h1_cosine_vs_bidir_blindspots.png": {
+      "bytes": 786388,
+      "sha256": "061e8c18381dac8e4e1aae74ce2addc7a44e2fcc7c564b2125a17471969b8c14"
+    },
+    "figures/fig1_h1_cosine_vs_bidir_blindspots.svg": {
+      "bytes": 117408,
+      "sha256": "7b7ebfc57911444e3fff737eb06fcf0950757a5af5a626e205b2e98f93fb495b"
+    },
+    "figures/fig2_h2_source_obscured_factorial.pdf": {
+      "bytes": 42037,
+      "sha256": "c41b06d2efbd5718e9336f9133309288ccc63e0ffd72551d0f2580d36515ed39"
+    },
+    "figures/fig2_h2_source_obscured_factorial.png": {
+      "bytes": 286569,
+      "sha256": "a429306874b0d8c9cc2869297bc43e5aa6becc27682035d0c7c6271bb9048d4d"
+    },
+    "figures/fig2_h2_source_obscured_factorial.svg": {
+      "bytes": 81761,
+      "sha256": "52cd1be8b55b452ea88f3b7203bc3bacdf65d6b924a8114baa511a624037e66b"
+    },
+    "figures/fig3_h3_trajectory_and_null_geometry.pdf": {
+      "bytes": 39950,
+      "sha256": "7ba4d04cab01114f66249f30c31c3667eac0ebfb1b96a0e3cec684a13a72b389"
+    },
+    "figures/fig3_h3_trajectory_and_null_geometry.png": {
+      "bytes": 249005,
+      "sha256": "5b5e67d3173bbed0d1d5608e8be6c61a9bd8a55982dcdc7c334a6b5e4a7c1bcb"
+    },
+    "figures/fig3_h3_trajectory_and_null_geometry.svg": {
+      "bytes": 38828,
+      "sha256": "7b2039045959f75a93d84fd03d25b5b6318080a3cc09954af9a8da31c96e092b"
+    },
+    "figures/fig4_h3_ood_collapse_and_partial_corr.pdf": {
+      "bytes": 47871,
+      "sha256": "e86f9c8a39dc5238f3ffbaceb5884d9c5609210cd0b36b28ae2a86dfdc66d7a0"
+    },
+    "figures/fig4_h3_ood_collapse_and_partial_corr.png": {
+      "bytes": 331372,
+      "sha256": "4970e4bf21c1b2f6301905d3968de2d46e04082d0dfb9c37c5e20cafbcb32f9c"
+    },
+    "figures/fig4_h3_ood_collapse_and_partial_corr.svg": {
+      "bytes": 63667,
+      "sha256": "2ebab6f09f1df8d52e39bdedc170a5c408d907b9ab8d5a83ceaef36d2d32d3fd"
+    },
+    "figures/fig5_h4_selection_frontier_and_abstention.pdf": {
+      "bytes": 48024,
+      "sha256": "9d045ff3c134e53a4f5fedc583cff8a9a8965bc1458384b7cd3f7bb7992acd8a"
+    },
+    "figures/fig5_h4_selection_frontier_and_abstention.png": {
+      "bytes": 251951,
+      "sha256": "862659c50b12f9c354292e535c7d46a0952c20f53be168841ed3dc7457d777dd"
+    },
+    "figures/fig5_h4_selection_frontier_and_abstention.svg": {
+      "bytes": 37232,
+      "sha256": "fbb636ed0ff5847a3ab0d8864ef207f4575914cda87968ea5293733deca51d0d"
+    },
+    "h1_verifier_blindspots.json": {
+      "bytes": 138118,
+      "sha256": "4485635a29c09a5e53a27273b03f14fa81d8207099f12bfd15c7ac6c274c05ed"
+    },
+    "h2_factorial_metrics.json": {
+      "bytes": 282666,
+      "sha256": "8c9a97e1265029997e035adf45fe90d54334546ea25fc90660e67dabffcc180e"
+    },
+    "h3_trajectory_geometry.json": {
+      "bytes": 135744,
+      "sha256": "259274acd32208cc2aa2fab2b6920359a8ebd1d175a238e36ed0033fe93a83b7"
+    },
+    "h4_selection_ablation.json": {
+      "bytes": 32688,
+      "sha256": "f6decf8c381f39759336e636e5a31fa3d0603c3df10328467c7b3f33bf6ee95b"
+    },
+    "w0_preflight_receipt.json": {
+      "bytes": 3149,
+      "sha256": "86bf041e99065e6fbfd98e7ee95d06b84c092ace53b22b4d099a4a25c2a15b20"
+    },
+    "w1_corpora_manifest.json": {
+      "bytes": 1730,
+      "sha256": "3a932bd0c8507279151b35b0202c4d9887ced5598f8e2b54110c833728274e65"
+    },
+    "w3_ledger_audit_receipt.json": {
+      "bytes": 4081,
+      "sha256": "ae89dab28cc3a096a2ab2f594cb73329d398d626e07775a643c7d19896358bb2"
+    }
+  },
+  "generated_utc": "2026-12-08T01:51:56.963713+00:00",
+  "n_artifacts": 22,
+  "schema_version": "1.0"
+}

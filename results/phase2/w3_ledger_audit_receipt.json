@@ -1,0 +1,170 @@
+{
+  "cross_family_audit_linkage": {
+    "n_audited_total": 119,
+    "n_unaudited_valid_families": 0,
+    "self_family_audit_violations": [],
+    "unaudited_valid_family_ids": [],
+    "zero_self_family_audit_verified": true
+  },
+  "extractor_balance": {
+    "by_genre": {
+      "arxiv_stem": {
+        "mistral_small_24b": 15,
+        "qwen3_32b": 15
+      },
+      "biomedical_abstract": {
+        "mistral_small_24b": 15,
+        "qwen3_32b": 15
+      },
+      "news_journalism": {
+        "mistral_small_24b": 15,
+        "qwen3_32b": 15
+      },
+      "wikipedia_encyclopedic": {
+        "mistral_small_24b": 15,
+        "qwen3_32b": 15
+      }
+    },
+    "by_split": {
+      "dev": {
+        "mistral_small_24b": 20,
+        "qwen3_32b": 20
+      },
+      "test": {
+        "mistral_small_24b": 40,
+        "qwen3_32b": 40
+      }
+    },
+    "counts": {
+      "mistral_small_24b": 60,
+      "qwen3_32b": 60
+    },
+    "is_50_50_balanced": true
+  },
+  "generated_utc": "2026-12-06T22:05:02.522883+00:00",
+  "gold_subset_30_omission_receipt": {
+    "gold_30_family_ids": [
+      "h2_arxi_012",
+      "h2_arxi_016",
+      "h2_arxi_018",
+      "h2_arxi_021",
+      "h2_arxi_024",
+      "h2_arxi_027",
+      "h2_arxi_028",
+      "h2_arxi_029",
+      "h2_biom_011",
+      "h2_biom_012",
+      "h2_biom_013",
+      "h2_biom_017",
+      "h2_biom_021",
+      "h2_biom_022",
+      "h2_biom_024",
+      "h2_biom_027",
+      "h2_news_010",
+      "h2_news_016",
+      "h2_news_020",
+      "h2_news_021",
+      "h2_news_025",
+      "h2_news_027",
+      "h2_news_028",
+      "h2_wiki_013",
+      "h2_wiki_016",
+      "h2_wiki_018",
+      "h2_wiki_022",
+      "h2_wiki_023",
+      "h2_wiki_027",
+      "h2_wiki_029"
+    ],
+    "gold_complete_zero_omission_family_ids": [],
+    "gold_complete_zero_omission_rate": 0.0,
+    "n_gold_30_audited": 29,
+    "n_gold_30_flagged": 30,
+    "n_gold_complete_zero_omission": 0,
+    "n_modality_inflation": 3,
+    "n_polarity_or_binding_error": 0,
+    "omission_rate_stats": {
+      "max": 0.4286,
+      "mean": 0.221364,
+      "median": 0.1429,
+      "n": 29
+    }
+  },
+  "inputs": {
+    "audit_files": [
+      "w3_audit_by_mistral_small_24b_all.jsonl",
+      "w3_audit_by_qwen3_32b_all.jsonl"
+    ],
+    "extracted_files": [
+      "w3_extracted_mistral_small_24b_s0of2_all.jsonl",
+      "w3_extracted_mistral_small_24b_s1of2_all.jsonl",
+      "w3_extracted_qwen3_32b_s0of2_all.jsonl",
+      "w3_extracted_qwen3_32b_s1of2_all.jsonl"
+    ]
+  },
+  "merged_output": {
+    "duplicate_family_ids_resolved": [],
+    "n_families": 120,
+    "n_valid_ledgers": 119,
+    "path": "results/phase2/work/w3/h2_ledgers_merged_120.jsonl",
+    "sha256": "c51e6ec903bc0062023562d1bb1fd2cde770553159e418ebb67185d853cc5ab8"
+  },
+  "omission_audit_all": {
+    "by_extractor": {
+      "mistral_small_24b": {
+        "max": 0.5,
+        "mean": 0.186941,
+        "median": 0.1429,
+        "n": 59
+      },
+      "qwen3_32b": {
+        "max": 0.5,
+        "mean": 0.25456,
+        "median": 0.2857,
+        "n": 60
+      }
+    },
+    "by_genre": {
+      "arxiv_stem": {
+        "max": 0.428571,
+        "mean": 0.199304,
+        "median": 0.1429,
+        "n": 30
+      },
+      "biomedical_abstract": {
+        "max": 0.5,
+        "mean": 0.215273,
+        "median": 0.1667,
+        "n": 29
+      },
+      "news_journalism": {
+        "max": 0.428571,
+        "mean": 0.226348,
+        "median": 0.2262,
+        "n": 30
+      },
+      "wikipedia_encyclopedic": {
+        "max": 0.5,
+        "mean": 0.24302,
+        "median": 0.1429,
+        "n": 30
+      }
+    },
+    "max": 0.5,
+    "mean": 0.221034,
+    "median": 0.1667,
+    "n": 119,
+    "n_modality_inflation": 5,
+    "n_polarity_or_binding_error": 0
+  },
+  "schema_version": "1.0",
+  "seed": 20261204,
+  "verbatim_8gram_leakage": {
+    "fraction_ledgers_with_any_8gram_match": 0.285714,
+    "max_8gram_overlap_rate": 0.202797,
+    "mean_5gram_overlap_rate": 0.057943,
+    "mean_8gram_overlap_rate": 0.01275,
+    "n_ledgers_with_any_8gram_match": 34,
+    "n_valid_ledgers": 119,
+    "passes_lt_5pct_criterion": false
+  }
+}
