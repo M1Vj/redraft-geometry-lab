@@ -82,6 +82,55 @@ class CLITests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "unrelated"):
                     cli.main(["analyze", str(source)])
 
+
+    def test_nonregular_input_directory_exit_two(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run([sys.executable, "-m", "redraft_geometry_lab.cli", "validate-plan", directory], capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, "")
+            self.assertEqual(json.loads(result.stderr), {
+                "error": "ValidationError",
+                "message": "input must be a regular local file",
+            })
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "POSIX FIFO unavailable")
+    def test_nonregular_input_fifo_exit_two_without_writer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            fifo = Path(directory) / "fixture.fifo"
+            os.mkfifo(fifo)
+            result = subprocess.run([sys.executable, "-m", "redraft_geometry_lab.cli", "validate-plan", str(fifo)], capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, "")
+            self.assertEqual(json.loads(result.stderr), {
+                "error": "ValidationError",
+                "message": "input must be a regular local file",
+            })
+            self.assertTrue(fifo.exists())
+
+    @unittest.skipUnless(hasattr(os, "mkfifo") and hasattr(os, "O_NONBLOCK"), "nonblocking POSIX FIFO unavailable")
+    def test_descriptor_validation_rejects_fifo_after_regular_preflight(self):
+        from redraft_geometry_lab import cli
+
+        with tempfile.TemporaryDirectory() as directory:
+            fifo = Path(directory) / "fixture.fifo"
+            regular = Path(directory) / "fixture.json"
+            regular.write_text("{}", encoding="utf-8")
+            os.mkfifo(fifo)
+            preflight = os.stat(regular)
+            real_open = os.open
+
+            def guarded_open(path, flags):
+                self.assertTrue(flags & os.O_NONBLOCK)
+                return real_open(path, flags)
+
+            with (
+                mock.patch.object(cli.os, "stat", return_value=preflight),
+                mock.patch.object(cli.os, "open", side_effect=guarded_open),
+                mock.patch("builtins.open", side_effect=AssertionError("blocking open attempted")),
+            ):
+                with self.assertRaisesRegex(cli.ValidationError, "input must be a regular local file"):
+                    cli.load(fifo)
+
     def test_missing_file_hides_path(self):
         p=subprocess.run([sys.executable,"-m","redraft_geometry_lab.cli","analyze","/unavailable/private-path"],capture_output=True,text=True,timeout=15)
         self.assertEqual(p.returncode,2)

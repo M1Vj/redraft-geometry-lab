@@ -1,6 +1,8 @@
 """Local file-only CLI. No networking, model loading, or inference."""
 import argparse
 import json
+import os
+import stat
 import sys
 from .geometry import analyze, compare_spaces
 from .evaluation import family_split, paired_family_bootstrap
@@ -10,8 +12,18 @@ from .records import ValidationError
 MAX_BYTES = 20 * 1024 * 1024
 
 def load(path):
-    with open(path, "rb") as handle:
-        data = handle.read(MAX_BYTES + 1)
+    # Keep ordinary symlink-to-file inputs, but reject special files before reading.
+    if not stat.S_ISREG(os.stat(path).st_mode):
+        raise ValidationError("input must be a regular local file")
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+    fd = os.open(path, flags)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValidationError("input must be a regular local file")
+        with os.fdopen(fd, "rb", closefd=False) as handle:
+            data = handle.read(MAX_BYTES + 1)
+    finally:
+        os.close(fd)
     if len(data) > MAX_BYTES:
         raise ValidationError("input exceeds 20 MiB local limit")
     def reject_constant(value):
