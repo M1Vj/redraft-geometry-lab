@@ -1,7 +1,7 @@
 import copy
 import unittest
 import numpy as np
-from redraft_geometry_lab import analyze, compare_spaces, EmbeddingRecord, ValidationError
+from redraft_geometry_lab import analyze, centered_linear_cka, compare_spaces, EmbeddingRecord, ValidationError
 from helpers import record
 
 class GeometryTests(unittest.TestCase):
@@ -73,6 +73,29 @@ class GeometryTests(unittest.TestCase):
         self.assertIsNone(r["trajectory"]["turn_radians"]["mean"])
         self.assertEqual(r["cloud"]["centered_effective_rank"], 0)
         self.assertIsNone(compare_spaces(record([[1,0]]*3), record([[1,0]]*3))["distance_pearson"])
+
+    def test_near_constant_cka_remains_defined_when_centered_energy_is_nonzero(self):
+        # The perturbation is intentionally tiny enough to exercise the old
+        # absolute 1e-24 cutoff, while still representable in float64.
+        epsilon = 1e-8
+        left = np.ones((6, 3), dtype=np.float64)
+        right = np.ones((6, 3), dtype=np.float64)
+        left[:, 1] += epsilon * np.arange(6)
+        right[:, 2] += epsilon * np.array([0, 1, 4, 9, 16, 25])
+        value = centered_linear_cka(left, right)
+        self.assertIsNotNone(value)
+        self.assertAlmostEqual(value, np.corrcoef(np.arange(6), np.arange(6)**2)[0, 1]**2)
+        self.assertAlmostEqual(centered_linear_cka(right, left), value)
+        tiny = [[1, 0], [1, 1e-150], [1, -1e-150]]
+        self.assertAlmostEqual(centered_linear_cka(tiny, tiny), 1.0)
+
+    def test_exactly_constant_cka_is_undefined(self):
+        for n in (3, 6, 17):
+            constant = np.tile([1., 2., 3.], (n, 1))
+            varied = np.eye(n)
+            self.assertIsNone(centered_linear_cka(constant, varied))
+            self.assertIsNone(centered_linear_cka(varied, constant))
+            self.assertIsNone(centered_linear_cka(constant, constant))
 
     def test_two_units(self):
         r = analyze(record([[1,0], [0,1]]))

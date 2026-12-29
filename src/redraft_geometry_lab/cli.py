@@ -1,6 +1,8 @@
 """Local file-only CLI. No networking, model loading, or inference."""
 import argparse
 import json
+import os
+import stat
 import sys
 from .geometry import analyze, compare_spaces
 from .evaluation import family_split, paired_family_bootstrap
@@ -9,8 +11,23 @@ from .records import ValidationError
 
 MAX_BYTES = 20 * 1024 * 1024
 
+def _check_input(metadata):
+    if not stat.S_ISREG(metadata.st_mode):
+        raise ValidationError("input must be a regular file")
+    if metadata.st_size > MAX_BYTES:
+        raise ValidationError("input exceeds 20 MiB local limit")
+
+
 def load(path):
-    with open(path, "rb") as handle:
+    # Avoid opening devices and FIFOs. Recheck the actual descriptor because
+    # the path may change between stat and open, and bound reads despite growth.
+    _check_input(os.stat(path))
+
+    def nonblocking_open(name, flags):
+        return os.open(name, flags | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOCTTY", 0))
+
+    with open(path, "rb", opener=nonblocking_open) as handle:
+        _check_input(os.fstat(handle.fileno()))
         data = handle.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValidationError("input exceeds 20 MiB local limit")
