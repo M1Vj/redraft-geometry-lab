@@ -96,24 +96,35 @@ def centered_linear_cka(left_vectors, right_vectors):
     """Exact centered linear CKA (Kornblith et al., 2019) via centered Gram matrices.
 
     Safe for n << d; invariant to orthogonal rotations and positive isotropic scaling.
-    Returns None if either centered matrix has zero variance.
+    Returns None for zero variance in either cloud of float64 unit rows.
+    There is no absolute tolerance. Tiny differences survive if representable
+    after normalization, but can be dominated by rounding at machine precision.
     """
     x = _as_unit_matrix(left_vectors, "left_vectors")
     y = _as_unit_matrix(right_vectors, "right_vectors")
     require(x.shape[0] == y.shape[0], "CKA requires matched row counts")
-    xc = x - x.mean(axis=0, keepdims=True)
-    yc = y - y.mean(axis=0, keepdims=True)
-    kx = xc @ xc.T
-    ky = yc @ yc.T
-    hsic_xy = float(np.sum(kx * ky))
-    hsic_xx = float(np.sum(kx * kx))
-    hsic_yy = float(np.sum(ky * ky))
-    if hsic_xx <= 1e-24 or hsic_yy <= 1e-24:
+
+    def centered_gram(unit):
+        # Shift before averaging so repeated rows center to exactly zero.
+        # CKA is scale invariant: rescale deviations before squaring to keep
+        # a nonconstant cloud from underflowing in the Gram products.
+        shifted = unit - unit[0]
+        scale = np.max(np.abs(shifted))
+        if scale == 0:
+            return None
+        shifted /= scale
+        shifted -= shifted.mean(axis=0, keepdims=True)
+        return shifted @ shifted.T
+
+    kx = centered_gram(x)
+    if kx is None:
         return None
-    denom = float(np.sqrt(hsic_xx * hsic_yy))
-    if denom <= 1e-24:
+    ky = centered_gram(y)
+    if ky is None:
         return None
-    return float(np.clip(hsic_xy / denom, 0.0, 1.0))
+    numerator = np.sum(kx * ky)
+    denominator = np.sqrt(np.sum(kx * kx)) * np.sqrt(np.sum(ky * ky))
+    return float(np.clip(numerator / denominator, 0.0, 1.0))
 
 
 def mst_h0_total_length(vectors, metric="cosine"):
